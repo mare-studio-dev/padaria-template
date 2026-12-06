@@ -117,7 +117,11 @@ export const site: SiteConfig = {
     image: image('storefront.jpg'),
     address: 'Endereço em breve',
     description: 'Um café pela manhã, um doce quentinho e um pão para levar. A gente se vê no balcão.',
-    hours: [],
+    hours: [
+      { days: 'Terça a sexta', time: '7h às 15h' },
+      { days: 'Sábado e domingo', time: '8h às 14h' },
+      { days: 'Segunda-feira', time: 'Fechado' },
+    ],
     button: 'Como chegar',
   },
   faq: {
