@@ -2,8 +2,6 @@ import { createApp, h } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import Lenis from 'lenis'
 import App from './App.vue'
-import MenuPage from './pages/MenuPage.vue'
-import BakeryPage from './pages/BakeryPage.vue'
 import 'lenis/dist/lenis.css'
 import './style.css'
 import './pages.css'
@@ -25,8 +23,8 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: App, meta: { title: 'Sunday Crumb | Padaria & Confeitaria' } },
-    { path: '/menu', component: MenuPage, meta: { title: 'Sunday Crumb | Cardápio' } },
-    { path: '/our-bakery', component: BakeryPage, meta: { title: 'Sunday Crumb | Nossa Padaria' } },
+    { path: '/menu', component: () => import('./pages/MenuPage.vue'), meta: { title: 'Sunday Crumb | Cardápio' } },
+    { path: '/our-bakery', component: () => import('./pages/BakeryPage.vue'), meta: { title: 'Sunday Crumb | Nossa Padaria' } },
   ],
   scrollBehavior(to, from, savedPosition) {
     if (to.path === from.path && !to.hash && !savedPosition) return undefined

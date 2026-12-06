@@ -2956,3 +2956,10 @@ img{
 @media(max-width:809px) and (prefers-reduced-motion:reduce){
   .site-header,.site-header__toggle span,.site-header__backdrop,.site-header__mobile-panel,.site-header__mobile-panel::after,.site-header__mobile-links>a{transition:none}
 }
+
+/* Pause decorative animation work outside the viewport. */
+.hero.animations-offscreen .hero__sticker,
+.best-seller.animations-offscreen .best-seller__track,
+.sticker-ticker.animations-offscreen .sticker-ticker__track{animation-play-state:paused}
+.hero__background{transition:none}
+@media(prefers-reduced-motion:reduce){.hero__background{transform:none}}

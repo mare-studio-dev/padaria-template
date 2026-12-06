@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { site } from '../config/site'
 import WaveButton from './WaveButton.vue'
+import { useVisibleAnimations } from '../composables/useVisibleAnimations'
 
 const faqOpen = ref<Set<number>>(new Set())
 function toggleFaq(index: number) {
@@ -28,6 +29,7 @@ let photoTimer: number | undefined
 let tickerObserver: ResizeObserver | undefined
 let revealObserver: IntersectionObserver | undefined
 const root = ref<HTMLElement | null>(null)
+useVisibleAnimations(root, '.sticker-ticker')
 
 function advancePhoto(direction = 1) {
   if (photoAnimating.value) return
@@ -127,7 +129,7 @@ onUnmounted(() => {
           <div class="sticker-ticker__viewport">
             <div class="sticker-ticker__track" aria-hidden="true">
               <div v-for="copy in 2" :key="copy" class="sticker-ticker__set">
-                <img v-for="sticker in site.decorations.ticker" :key="`${copy}-${sticker}`" :src="sticker" alt="" />
+                <img v-for="sticker in site.decorations.ticker" :key="`${copy}-${sticker}`" :src="sticker" alt="" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -151,8 +153,8 @@ onUnmounted(() => {
       </section>
 
       <section class="gallery section-container">
-        <img class="gallery__background gallery__background--left" :src="site.decorations.galleryBackground" alt="" loading="lazy" />
-        <img class="gallery__background gallery__background--right" :src="site.decorations.galleryBackground" alt="" loading="lazy" />
+        <img class="gallery__background gallery__background--left" :src="site.decorations.galleryBackground" alt="" loading="lazy" decoding="async" />
+        <img class="gallery__background gallery__background--right" :src="site.decorations.galleryBackground" alt="" loading="lazy" decoding="async" />
         <h2 class="display-heading" data-reveal>{{ site.gallery.title }}</h2>
         <div
           class="photo-stack"
@@ -175,7 +177,7 @@ onUnmounted(() => {
             :key="photo.src"
               :class="[`photo-stack__image photo-stack__image--${(index - photoIndex + site.gallery.images.length) % site.gallery.images.length}`, { 'photo-stack__image--entering': photoAnimating && photoIndex === index, 'photo-stack__image--exiting': photoAnimating && photoExitIndex === index, 'photo-stack__image--drag-exiting': photoDragExiting && photoExitIndex === index }]"
             >
-              <img :src="photo.src" :alt="index === photoIndex ? photo.alt : ''" draggable="false" loading="lazy" />
+              <img :src="photo.src" :alt="index === photoIndex ? photo.alt : ''" draggable="false" loading="lazy" decoding="async" />
             </div>
           <span class="sr-only" aria-live="polite">{{ site.labels.photo }} {{ photoIndex + 1 }} {{ site.labels.of }} {{ site.gallery.images.length }}</span>
         </div>

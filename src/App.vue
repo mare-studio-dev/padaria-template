@@ -7,6 +7,8 @@ import SharedSections from './components/SharedSections.vue'
 import ProductCard from './components/ProductCard.vue'
 import { site } from './config/site'
 import { themeStyle } from './config/theme'
+import { useHeroMotion } from './composables/useHeroMotion'
+import { useVisibleAnimations } from './composables/useVisibleAnimations'
 
 const orderIndex = ref(0)
 const orderPointerX = ref<number | null>(null)
@@ -16,7 +18,10 @@ const orderDragExiting = ref(false)
 const orderReleaseX = ref(0)
 const orderExitX = ref(-135)
 const orderSwiped = ref(false)
-const heroProgress = ref(0)
+const hero = ref<HTMLElement | null>(null)
+const pageRoot = ref<HTMLElement | null>(null)
+useHeroMotion(hero)
+useVisibleAnimations(pageRoot, '.hero, .best-seller')
 const ribbons = ref<{ back: string; front: string } | null>(null)
 const ribbonFailed = ref(false)
 const orderExitIndex = ref<number | null>(null)
@@ -104,15 +109,10 @@ function onCarouselKey(event: KeyboardEvent, advance: (direction?: number) => vo
 }
 
 let revealObserver: IntersectionObserver | undefined
-const updateHeroProgress = () => {
-  heroProgress.value = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)))
-}
 
 onMounted(() => {
   loadRibbons()
   window.addEventListener('resize', loadRibbons)
-  updateHeroProgress()
-  window.addEventListener('scroll', updateHeroProgress, { passive: true })
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     revealObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -129,7 +129,6 @@ onMounted(() => {
 })
 onUnmounted(() => {
   window.removeEventListener('resize', loadRibbons)
-  window.removeEventListener('scroll', updateHeroProgress)
   window.clearTimeout(orderTimer)
   ribbonRequest++
   revealObserver?.disconnect()
@@ -137,10 +136,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="site" :style="themeStyle">
+  <div ref="pageRoot" class="site" :style="themeStyle">
     <SiteHeader :site="site" />
     <main>
-      <section id="hero" class="hero scallop-bottom" :style="{ '--hero-progress': heroProgress }">
+      <section id="hero" class="hero scallop-bottom" ref="hero">
         <img class="hero__background" :src="site.hero.background" alt="" fetchpriority="high" />
         <div class="hero__shade"></div>
         <div class="hero__content">
@@ -177,7 +176,7 @@ onUnmounted(() => {
         <h2 class="display-heading story__heading" data-reveal><span v-for="line in site.story.title" :key="line">{{ line }}</span></h2>
         <div class="story__grid">
           <div class="story__image-wrap" data-reveal>
-            <img :src="site.story.image" alt="Padeiro carregando uma bandeja de croissants e doces folhados" loading="lazy" />
+            <img :src="site.story.image" alt="Padeiro carregando uma bandeja de croissants e doces folhados" loading="lazy" decoding="async" />
           </div>
           <div class="story__copy" data-reveal>
             <img class="story__sticker" :src="site.decorations.storyPretzel" alt="" />
@@ -225,7 +224,7 @@ onUnmounted(() => {
             @dragstart.prevent
           >
             <div v-for="(card, index) in site.ordering.cards" :key="card.title" class="order-card" :class="{ 'order-card--front': orderIndex === index, 'order-card--entering': orderAnimating && orderIndex === index, 'order-card--exiting': orderAnimating && orderExitIndex === index, 'order-card--drag-exiting': orderDragExiting && orderExitIndex === index }">
-              <img :src="card.image" alt="" loading="lazy" draggable="false" />
+              <img :src="card.image" alt="" loading="lazy" decoding="async" draggable="false" />
               <div class="order-card__copy">
                 <h3>{{ card.title }}</h3>
                 <p>{{ card.description }}</p>
@@ -240,7 +239,7 @@ onUnmounted(() => {
       <section id="visit-section" class="visit section-container">
         <h2 class="display-heading" data-reveal>{{ site.visit.title }}</h2>
         <div class="visit__grid" data-reveal>
-          <img class="visit__image" :src="site.visit.image" alt="Fachada ilustrativa da Sunday Crumb, com porta azul, toldo listrado e pães na vitrine" loading="lazy" />
+          <img class="visit__image" :src="site.visit.image" alt="Fachada ilustrativa da Sunday Crumb, com porta azul, toldo listrado e pães na vitrine" loading="lazy" decoding="async" />
           <div class="visit__card">
             <h3>{{ site.visit.address }}</h3>
             <p>{{ site.visit.description }}</p>

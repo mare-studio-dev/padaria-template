@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { site } from '../config/site'
+import { useHeroMotion } from '../composables/useHeroMotion'
+import { useVisibleAnimations } from '../composables/useVisibleAnimations'
 
 const props = defineProps<{ page: 'menu' | 'bakery' }>()
 const title = computed(() => props.page === 'menu' ? site.menu.title : site.bakery.title)
@@ -10,7 +12,9 @@ const leftSticker = computed(() => props.page === 'menu' ? site.decorations.tick
 const rightSticker = computed(() => props.page === 'menu' ? site.decorations.storyPretzel : site.decorations.footer.bread)
 const ribbons = ref<{ back: string; front: string } | null>(null)
 const ribbonFailed = ref(false)
-const heroProgress = ref(0)
+const hero = ref<HTMLElement | null>(null)
+useHeroMotion(hero)
+useVisibleAnimations(hero, '.hero')
 let ribbonVariant = ''
 let ribbonRequest = 0
 
@@ -32,24 +36,18 @@ async function loadRibbons() {
     if (request === ribbonRequest) ribbonFailed.value = true
   }
 }
-function updateProgress() {
-  heroProgress.value = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)))
-}
 onMounted(() => {
   loadRibbons()
-  updateProgress()
   window.addEventListener('resize', loadRibbons)
-  window.addEventListener('scroll', updateProgress, { passive: true })
 })
 onUnmounted(() => {
   ribbonRequest++
   window.removeEventListener('resize', loadRibbons)
-  window.removeEventListener('scroll', updateProgress)
 })
 </script>
 
 <template>
-  <section class="hero interior-hero scallop-bottom" :class="`interior-hero--${page}`" :style="{ '--hero-progress': heroProgress }">
+  <section class="hero interior-hero scallop-bottom" :class="`interior-hero--${page}`" ref="hero">
     <img class="hero__background" :src="site.decorations.interiorHeroBackground" alt="" fetchpriority="high" />
     <div class="hero__shade"></div>
     <div class="hero__content">
