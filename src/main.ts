@@ -24,9 +24,9 @@ updateSmoothScroll()
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', component: App, meta: { title: 'Sunday Crumb — padaria de bairro' } },
-    { path: '/menu', component: MenuPage, meta: { title: 'Cardápio — Sunday Crumb' } },
-    { path: '/our-bakery', component: BakeryPage, meta: { title: 'Nossa padaria — Sunday Crumb' } },
+    { path: '/', component: App, meta: { title: 'Sunday Crumb | Padaria & Confeitaria' } },
+    { path: '/menu', component: MenuPage, meta: { title: 'Sunday Crumb | Cardápio' } },
+    { path: '/our-bakery', component: BakeryPage, meta: { title: 'Sunday Crumb | Nossa Padaria' } },
   ],
   scrollBehavior(to, from, savedPosition) {
     if (to.path === from.path && !to.hash && !savedPosition) return undefined
