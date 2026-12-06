@@ -1,0 +1,221 @@
+.interior-hero .hero__title{
+  left:0;
+  right:0;
+  width:min(800px,calc(100% - 40px));
+  text-align:center;
+  margin-inline:auto;
+  transform:none;
+}
+.interior-hero .hero__ribbon{top:100px}
+.interior-hero .hero__title span,
+.bakery-story h2 span,
+.bakery-process h2 span,
+.bakery-visit h2 span{display:block}
+.interior-hero .hero__croissant{
+  width:35.6%;
+  left:32.2%;
+  top:44.5%;
+}
+.interior-hero .hero__sticker--left{
+  width:170px;
+  left:11.7%;
+  top:28%;
+}
+.interior-hero .hero__sticker--right{
+  width:170px;
+  right:11.7%;
+  top:27%;
+}
+.interior-hero--bakery .hero__sticker--left,
+.interior-hero--bakery .hero__sticker--right{width:170px}
+.interior-hero--menu .hero__sticker--left,
+.interior-hero--menu .hero__sticker--right{width:170px}
+
+.menu-section{
+  background:var(--cream);
+  padding:160px 0 96px;
+}
+.menu-categories{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin-bottom:48px;
+}
+.menu-categories__item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  width:160px;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--blue);
+  font:400 28px/1.1 'Lilita One';
+  cursor:pointer;
+}
+.menu-categories__icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:160px;
+  height:160px;
+  border-radius:24px;
+  transition:background .25s,transform .3s;
+}
+.menu-categories__icon img{
+  display:block;
+  width:92%;
+  height:92%;
+  object-fit:contain;
+}
+.menu-categories__item--active .menu-categories__icon{background:var(--lime)}
+.menu-categories__item:hover .menu-categories__icon{transform:translateY(-4px) rotate(-3deg)}
+.menu-categories__item:focus-visible{outline:3px solid var(--blue);outline-offset:5px;border-radius:16px}
+.menu-section__intro{text-align:center;margin-bottom:50px}
+.menu-section__intro h2{margin:0}
+.menu-section__intro p{margin:16px auto 0;color:var(--navy);font-size:18px;line-height:1.5}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:24px;
+  row-gap:48px;
+}
+.menu-product{width:100%;min-width:0}
+.menu-product .product-card__image{
+  height:280px;
+  border-radius:16px;
+}
+.menu-product .product-card__product{
+  width:min(250px,84%);
+  top:50%;
+}
+.menu-product p{max-width:100%;color:var(--navy)}
+.menu-section__more{
+  display:block;
+  margin:24px auto 0;
+  border:0;
+  border-radius:10px;
+  background:var(--blue);
+  color:var(--cream);
+  padding:12px 16px;
+  font:400 16px/1 'Lilita One';
+  cursor:pointer;
+  transition:transform .25s;
+}
+.menu-section__more:hover{transform:translateY(-3px)}
+
+.bakery-story{
+  min-height:1021px;
+  padding:160px 0;
+}
+.bakery-story h2{
+  margin:0 0 56px;
+  text-align:center;
+}
+.bakery-story__spread{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;
+  gap:80px;
+}
+.bakery-story__photo{
+  width:100%;
+  height:480px;
+  object-fit:cover;
+  border-radius:160px 160px 12px 12px;
+}
+.bakery-story__copy>img{width:128px;height:128px;object-fit:contain;margin-bottom:18px}
+.bakery-story__copy p{
+  font-size:22px;
+  line-height:1.46;
+  margin:0 0 22px;
+}
+.bakery-process{
+  position:relative;
+  height:975px;
+  padding:160px 0;
+  background:var(--blue);
+  color:var(--cream);
+}
+.bakery-process__intro{text-align:center}
+.bakery-process__intro h2{margin:0}
+.bakery-process__intro p{
+  max-width:500px;
+  margin:16px auto 0;
+  font-size:22px;
+  line-height:1.45;
+}
+.bakery-process__stack-reveal{display:flow-root}
+.bakery-process__stack{width:760px;height:380px;margin:56px auto 0}
+.bakery-process__card{inset:0;padding:24px;grid-template-columns:38% 1fr;gap:24px}
+.bakery-process__card img{width:100%;height:100%;max-height:330px}
+.bakery-process__card .order-card__copy{min-width:0}
+.bakery-process__card h3{font-size:64px;line-height:1.05;margin-bottom:14px;white-space:normal}
+.bakery-process__card p{font-size:18px;line-height:1.45;margin:0}
+.bakery-process__mobile{display:none}
+.bakery-visit{
+  min-height:800px;
+  padding:160px 0 96px;
+  background:var(--cream);
+  text-align:center;
+}
+.bakery-visit__inner>img{width:140px;height:120px;object-fit:contain;margin:0 auto 42px}
+.bakery-visit h2{margin:0}
+.bakery-visit p{max-width:760px;margin:32px auto 0;color:var(--navy);font-size:22px;line-height:1.45}
+.bakery-visit__actions{display:flex;justify-content:center;gap:16px;margin-top:32px}
+
+@media(max-width:1199px){
+  .menu-section{padding-top:120px}
+  .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bakery-story__spread{gap:40px}
+  .bakery-story__copy p{font-size:18px}
+  .bakery-process__stack{max-width:100%}
+}
+@media(max-width:809px){
+  .interior-hero .hero__title{top:120px;font-size:57px;line-height:.85}
+  .interior-hero--bakery .hero__title{top:150px}
+  .interior-hero .hero__croissant{width:80%;left:10%;top:43%}
+  .interior-hero--bakery .hero__croissant{width:90%;left:5%;top:52%}
+  .interior-hero .hero__sticker--left{width:70px;left:5%;top:29%}
+  .interior-hero .hero__sticker--right{width:70px;right:5%;top:29%}
+  .interior-hero--bakery .hero__sticker--left,
+  .interior-hero--bakery .hero__sticker--right{width:84px;top:38%}
+  .interior-hero--bakery .hero__ribbon{display:none}
+  .interior-hero--menu .hero__ribbon{top:0}
+  .menu-section{padding:96px 0 60px}
+  .menu-categories{flex-wrap:wrap;gap:12px;margin-bottom:32px}
+  .menu-categories__item{width:104px;gap:10px;font-size:18px}
+  .menu-categories__icon{width:104px;height:104px;border-radius:16px}
+  .menu-section__intro{margin-bottom:36px}
+  .menu-section__intro h2{font-size:36px;line-height:1.05}
+  .menu-section__intro p{font-size:16px;line-height:1.5}
+  .menu-grid{grid-template-columns:1fr;gap:40px}
+  .menu-product .product-card__image{height:280px}
+  .menu-product .product-card__product{width:min(250px,84%)}
+  .menu-product h3{font-size:22px;line-height:1.1}
+  .menu-product p{font-size:16px;line-height:1.5}
+  .bakery-story{min-height:946px;padding:96px 0 68px}
+  .bakery-story h2{font-size:57px;line-height:.85;margin-bottom:40px}
+  .bakery-story__spread{display:block}
+  .bakery-story__photo{height:300px;border-radius:110px 110px 12px 12px;margin-bottom:40px}
+  .bakery-story__copy>img{display:none}
+  .bakery-story__copy p{font-size:18px;line-height:1.45;margin-bottom:22px}
+  .bakery-process{height:auto;min-height:1069px;padding:96px 0 52px}
+  .bakery-process__intro h2{font-size:57px;line-height:.85}
+  .bakery-process__intro p{font-size:18px;line-height:1.45;margin-top:24px}
+  .bakery-process__stack-reveal{display:none}
+  .bakery-process__stack{display:none}
+  .bakery-process__mobile{display:grid;gap:24px;margin:36px 10px 0}
+  .bakery-process__mobile article{background:var(--cream);color:var(--blue);padding:24px;border:1px solid var(--blue);border-radius:14px}
+  .bakery-process__mobile h3{font:400 36px/1.05 'Lilita One';margin:0 0 16px}
+  .bakery-process__mobile p{font-size:15px;line-height:1.6;margin:0}
+  .bakery-visit{min-height:812px;padding:96px 0 66px}
+  .bakery-visit__inner>img{margin-bottom:48px}
+  .bakery-visit h2{font-size:57px;line-height:.85}
+  .bakery-visit p{font-size:18px;line-height:1.45;margin-top:28px}
+  .bakery-visit__actions{flex-direction:column;align-items:center;margin-top:32px}
+  .site-header__nav>a:nth-child(3){margin-top:0}
+  .site-header__nav{height:auto;min-height:215px}
+  .site-header__mobile-remix{margin-top:38px}
+}
