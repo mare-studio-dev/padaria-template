@@ -75,8 +75,8 @@ export const site: SiteConfig = {
     legalPrivacy: 'Política de privacidade', legalTerms: 'Termos e condições', contactPending: 'Contato em breve',
   },
   hero: {
-    lineOne: 'Casquinha crocante,',
-    lineTwo: 'alegria de sobra.',
+    lineOne: 'Pão quentinho,',
+    lineTwo: 'dia feliz.',
     description: 'Uma padaria de bairro com pães de fermentação lenta, doces amanteigados e bons motivos para dar uma passadinha.',
     button: 'Explore o cardápio',
     background: image('hero-background.png'),
