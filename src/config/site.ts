@@ -108,8 +108,8 @@ export const site: SiteConfig = {
   brand: { name: brandName, logo: image('logo.svg'), footerWord: 'FORNADAS' },
   demo,
   links: {
-    menu: '/menu',
-    bakery: '/our-bakery',
+    menu: '/cardapio',
+    bakery: '/nossa-padaria',
     order: whatsappLink(orderMessage),
     catering: whatsappLink(partyMessage),
     newsletter: '',

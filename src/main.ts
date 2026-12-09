@@ -24,8 +24,11 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: App, meta: { title: 'Padaria Três Fornadas | Pães, cucas e café em Joinville' } },
-    { path: '/menu', component: () => import('./pages/MenuPage.vue'), meta: { title: 'Padaria Três Fornadas | Cardápio' } },
-    { path: '/our-bakery', component: () => import('./pages/BakeryPage.vue'), meta: { title: 'Padaria Três Fornadas | Nossa padaria' } },
+    { path: '/cardapio', component: () => import('./pages/MenuPage.vue'), meta: { title: 'Padaria Três Fornadas | Cardápio' } },
+    { path: '/nossa-padaria', component: () => import('./pages/BakeryPage.vue'), meta: { title: 'Padaria Três Fornadas | Nossa padaria' } },
+    // Endereços antigos (em inglês) seguem funcionando e mantêm hash e query.
+    { path: '/menu', redirect: to => ({ path: '/cardapio', hash: to.hash, query: to.query }) },
+    { path: '/our-bakery', redirect: to => ({ path: '/nossa-padaria', hash: to.hash, query: to.query }) },
   ],
   scrollBehavior(to, from, savedPosition) {
     if (to.path === from.path && !to.hash && !savedPosition) return undefined
