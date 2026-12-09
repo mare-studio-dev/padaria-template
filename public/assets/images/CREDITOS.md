@@ -13,14 +13,14 @@ Os demais arquivos (logo, favicon, figurinhas, fitas, botões, fundos azuis do h
 | `product-pao-frances.webp` | [DEEweRTXUPM](https://unsplash.com/photos/DEEweRTXUPM) | Daniel Dan | moldura |
 | `product-pao-leite.webp` | [8ERuSkQOHv0](https://unsplash.com/photos/8ERuSkQOHv0) | Jeancarlo Elías | recorte |
 | `product-pao-integral.webp` | [8JGA8LZv9i4](https://unsplash.com/photos/8JGA8LZv9i4) | Sergio Arze | recorte |
-| `product-cuca-banana.webp` | [KY7QgARIEXU](https://unsplash.com/photos/KY7QgARIEXU) | Luan Hobold | moldura |
-| `product-cuca-uva.webp` | [tWgCeZA6jUE](https://unsplash.com/photos/tWgCeZA6jUE) | Luan Hobold | moldura |
+| `product-cuca-banana.webp` | [TPj3You4T2U](https://unsplash.com/photos/TPj3You4T2U) | Fran Jacquier | recorte com prato |
+| `product-cuca-uva.webp` | [bIy3l5hqGkk](https://unsplash.com/photos/bIy3l5hqGkk) | Paul | recorte com prato |
 | `product-sonho.webp` | [E48GukJj1nM](https://unsplash.com/photos/E48GukJj1nM) | Kivanc Erdirik | recorte |
-| `product-bolo-fuba.webp` | [2RHpEtc42Hs](https://unsplash.com/photos/2RHpEtc42Hs) | Phil Hearing | moldura |
+| `product-bolo-fuba.webp` | [-hNDjG6P25Q](https://unsplash.com/photos/-hNDjG6P25Q) | nji's photo | recorte com prato |
 | `product-pao-queijo.webp`, `galeria-3.webp` | [mOedSrS6qS0](https://unsplash.com/photos/mOedSrS6qS0) | rodolfo allen_ | recorte / foto inteira |
 | `product-coxinha.webp` | [lH5thqY6Uf8](https://unsplash.com/photos/lH5thqY6Uf8) | Guilherme Gomes Dos Santos | recorte |
 | `product-quibe.webp` | [Go_BsrnVId4](https://unsplash.com/photos/Go_BsrnVId4) | Chez Le Libanais | recorte |
-| `product-misto-quente.webp` | [PDdE0qWG0yQ](https://unsplash.com/photos/PDdE0qWG0yQ) | Glen Carrie | moldura |
+| `product-misto-quente.webp` | [x3pypHoqAsE](https://unsplash.com/photos/x3pypHoqAsE) | marqquin | recorte com prato |
 | `product-cafe-passado.webp` | [-G07QTORSeE](https://unsplash.com/photos/-G07QTORSeE) | Steve Harvey | recorte |
 | `product-cappuccino.webp` | [gkzFuyAeXeY](https://unsplash.com/photos/gkzFuyAeXeY) | Mockup Graphics | recorte |
 | `product-suco-laranja.webp` | [kkrXVKK-jhg](https://unsplash.com/photos/kkrXVKK-jhg) | ABHISHEK HAJARE | moldura |
