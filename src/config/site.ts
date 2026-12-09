@@ -71,7 +71,8 @@ const demo: SiteConfig['demo'] = {
 /** Link de WhatsApp com mensagem pronta. Sem número cadastrado, leva para a seção "Como pedir". */
 export function whatsappLink(message: string): string {
   if (!contact.whatsapp) return '/#ordering-section'
-  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(demo?.whatsappMessage ?? message)}`
+  const override = (demo as SiteConfig['demo'])?.whatsappMessage
+  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(override ?? message)}`
 }
 
 const orderMessage = 'Oi! Quero fazer um pedido na Três Fornadas.'
@@ -179,7 +180,7 @@ export const site: SiteConfig = {
     button: 'Fazer encomenda',
     items: [
       { question: 'Que horas sai o pão quentinho?', answer: 'O pão francês sai em três fornadas: às 6h, às 11h e às 16h. Aos domingos, só a primeira, que dura até acabar.' },
-      { question: 'Vocês fazem salgados para festa?', answer: 'Fazemos. Coxinha, quibe, pão de queijo e mini-sanduíches, em bandejas de 50 ou 100 unidades. Peça com 48 horas de antecedência pelo WhatsApp.' },
+      { question: 'Vocês fazem salgados para festa?', answer: 'Fazemos. Coxinha, quibe, pão de queijo e minissanduíches, em bandejas de 50 ou 100 unidades. Peça com 48 horas de antecedência pelo WhatsApp.' },
       { question: 'Dá para reservar uma cuca?', answer: 'Dá, sim. As cucas de banana e de uva saem de sexta a domingo. Mande uma mensagem até a véspera, e a sua fica separada no balcão.' },
       { question: 'Tem opção sem lactose ou sem glúten?', answer: 'Temos pão integral sem leite e algumas opções sem glúten às quartas e aos sábados. Pergunte no balcão, porque a cozinha é compartilhada.' },
     ],

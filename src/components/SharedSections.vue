@@ -181,7 +181,7 @@ onUnmounted(() => {
             </div>
           <span class="sr-only" aria-live="polite">{{ site.labels.photo }} {{ photoIndex + 1 }} {{ site.labels.of }} {{ site.gallery.images.length }}</span>
         </div>
-        <WaveButton :href="site.contact.instagram" tone="blue" external>{{ site.gallery.button }}</WaveButton>
+        <WaveButton v-if="site.contact.instagram" :href="site.contact.instagram" tone="blue" external>{{ site.gallery.button }}</WaveButton>
       </section>
   </div>
 </template>

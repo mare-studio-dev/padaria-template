@@ -246,8 +246,8 @@ onUnmounted(() => {
             <dl>
               <div v-for="item in site.visit.hours" :key="item.days"><dt>{{ item.days }}</dt><dd>{{ item.time }}</dd></div>
             </dl>
-            <WaveButton class="visit__directions-desktop" :href="site.contact.maps" tone="blue" external>{{ site.visit.button }}</WaveButton>
-            <WaveButton class="visit__directions-phone" :href="site.contact.maps" tone="blue" external>{{ site.visit.button }}</WaveButton>
+            <WaveButton v-if="site.contact.maps" class="visit__directions-desktop" :href="site.contact.maps" tone="blue" external>{{ site.visit.button }}</WaveButton>
+            <WaveButton v-if="site.contact.maps" class="visit__directions-phone" :href="site.contact.maps" tone="blue" external>{{ site.visit.button }}</WaveButton>
           </div>
         </div>
       </section>

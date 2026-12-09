@@ -16,9 +16,9 @@ npm run build    # checa os tipos e gera dist/
 
 ## Adaptar para um cliente
 
-1. **Apague a faixa de demonstração.** Em `src/config/site.ts`, troque o bloco `const demo = { ... }` por `const demo = undefined`. A faixa do topo some, e os links de WhatsApp voltam a usar as mensagens de pedido da própria padaria.
+1. **Apague a faixa de demonstração.** Em `src/config/site.ts`, troque o valor do bloco `const demo: SiteConfig['demo'] = { ... }` por `undefined`, mantendo a anotação de tipo: `const demo: SiteConfig['demo'] = undefined`. A faixa do topo some, e os links de WhatsApp voltam a usar as mensagens de pedido da própria padaria.
 2. **Marca.** Ajuste `brandName` e `brand.footerWord` (a palavra gigante do rodapé, que diminui sozinha quando é longa). Troque `public/assets/images/logo.svg` (logo branco, proporção larga) e `public/favicon.svg`.
-3. **Contato.** Preencha `contact`: `whatsapp` só com números (`55` + DDD + número), `phone`, `email`, `instagram` (URL completa) e `maps` (link do Google Maps). Campos vazios somem do site. Sem WhatsApp, os botões de pedido levam para a seção "Como pedir".
+3. **Contato.** Preencha `contact`: `whatsapp` só com números (`55` + DDD + número), `phone`, `email`, `instagram` (URL completa) e `maps` (link do Google Maps). Campos vazios somem do site. Sem WhatsApp, os botões de pedido levam para a seção de pedidos (`#ordering-section`).
 4. **Mensagens do WhatsApp.** Edite `orderMessage` (pedido) e `partyMessage` (encomendas grandes).
 5. **Endereço e horários.** Ajuste `visit` (endereço, bairro, horários) e `footer.hours`.
 6. **Textos.** Reescreva `hero`, `story`, `bestSellers`, `ordering`, `faq`, `gallery`, `menu` e `bakery` com a voz da padaria. Os títulos do hero precisam ser curtos (até 10 caracteres por palavra) para caber em três linhas.

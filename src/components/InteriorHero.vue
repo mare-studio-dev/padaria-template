@@ -6,7 +6,7 @@ import { useVisibleAnimations } from '../composables/useVisibleAnimations'
 
 const props = defineProps<{ page: 'menu' | 'bakery' }>()
 const title = computed(() => props.page === 'menu' ? site.menu.title : site.bakery.title)
-const product = computed(() => props.page === 'menu' ? site.menu.products.find(item => item.id === site.menu.heroProduct)!.image : site.bakery.heroImage)
+const product = computed(() => props.page === 'menu' ? (site.menu.products.find(item => item.id === site.menu.heroProduct) ?? site.menu.products[0]).image : site.bakery.heroImage)
 const alt = computed(() => props.page === 'menu' ? site.menu.heroAlt : site.bakery.heroAlt)
 const leftSticker = computed(() => props.page === 'menu' ? site.decorations.ticker[6] : site.decorations.footer.bread)
 const rightSticker = computed(() => props.page === 'menu' ? site.decorations.storyPretzel : site.decorations.footer.bread)
