@@ -59,7 +59,7 @@ const contact = {
   email: '',
   phone: '+5547999518848',
   whatsapp: '5547999518848',
-  instagram: 'https://www.instagram.com/tresfornadas.demo/',
+  instagram: '',
   maps: 'https://www.google.com/maps/search/?api=1&query=Bom+Retiro%2C+Joinville+-+SC',
 }
 
