@@ -23,7 +23,7 @@ Os demais arquivos (logo, favicon, figurinhas, fitas, botões, fundos azuis do h
 | `product-misto-quente.webp` | [x3pypHoqAsE](https://unsplash.com/photos/x3pypHoqAsE) | marqquin | recorte com prato |
 | `product-cafe-passado.webp` | [-G07QTORSeE](https://unsplash.com/photos/-G07QTORSeE) | Steve Harvey | recorte |
 | `product-cappuccino.webp` | [gkzFuyAeXeY](https://unsplash.com/photos/gkzFuyAeXeY) | Mockup Graphics | recorte |
-| `product-suco-laranja.webp` | [kkrXVKK-jhg](https://unsplash.com/photos/kkrXVKK-jhg) | ABHISHEK HAJARE | moldura |
+| `product-suco-laranja.webp` | [gEkTo1Oi78A](https://unsplash.com/photos/gEkTo1Oi78A) | Aneta Voborilova | moldura (fundo branco) |
 | `historia-padeiro.webp` | [IBCcvkBCrXw](https://unsplash.com/photos/IBCcvkBCrXw) | DDP | foto inteira |
 | `encomenda-balcao.webp` | [Bbgw0_CxLYs](https://unsplash.com/photos/Bbgw0_CxLYs) | Yuliia Martsynkevych | foto inteira |
 | `encomenda-festa.webp` | [Xd5Ou_YuLLU](https://unsplash.com/photos/Xd5Ou_YuLLU) | Léo Roza | foto inteira |
