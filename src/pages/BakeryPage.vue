@@ -84,7 +84,7 @@ onUnmounted(() => window.clearTimeout(timer))
         <div class="section-container bakery-story__inner">
           <h2 class="display-heading" data-reveal><span v-for="line in site.bakery.story.title" :key="line">{{ line }}</span></h2>
           <div class="bakery-story__spread">
-            <img class="bakery-story__photo" :src="site.bakery.story.image" alt="Dois padeiros de avental azul preparando doces e pães" loading="lazy" data-reveal />
+            <img class="bakery-story__photo" :src="site.bakery.story.image" :alt="site.bakery.story.imageAlt" loading="lazy" data-reveal />
             <div class="bakery-story__copy" data-reveal>
               <img :src="site.decorations.footer.bread" alt="" />
               <p v-for="paragraph in site.bakery.story.paragraphs" :key="paragraph">{{ paragraph }}</p>

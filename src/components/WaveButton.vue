@@ -1,8 +1,12 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ href: string; tone?: 'lime' | 'blue'; external?: boolean }>(), {
+import { computed } from 'vue'
+
+const props = withDefaults(defineProps<{ href: string; tone?: 'lime' | 'blue'; external?: boolean }>(), {
   tone: 'lime',
   external: false,
 })
+// Links absolutos (WhatsApp, Instagram, Maps) sempre abrem em nova aba.
+const opensNewTab = computed(() => props.external || /^https?:\/\//.test(props.href))
 </script>
 
 <template>
@@ -27,8 +31,8 @@ withDefaults(defineProps<{ href: string; tone?: 'lime' | 'blue'; external?: bool
     class="wave-button inline-flex items-center justify-center"
     :class="`wave-button--${tone}`"
     :href="href"
-    :target="external ? '_blank' : undefined"
-    :rel="external ? 'noopener noreferrer' : undefined"
+    :target="opensNewTab ? '_blank' : undefined"
+    :rel="opensNewTab ? 'noopener noreferrer' : undefined"
   >
     <span><slot /></span>
   </a>

@@ -2,6 +2,7 @@ import { createApp, h } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import Lenis from 'lenis'
 import App from './App.vue'
+import { site } from './config/site'
 import 'lenis/dist/lenis.css'
 import './style.css'
 import './pages.css'
@@ -22,9 +23,9 @@ updateSmoothScroll()
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', component: App, meta: { title: 'Sunday Crumb | Padaria & Confeitaria' } },
-    { path: '/menu', component: () => import('./pages/MenuPage.vue'), meta: { title: 'Sunday Crumb | Cardápio' } },
-    { path: '/our-bakery', component: () => import('./pages/BakeryPage.vue'), meta: { title: 'Sunday Crumb | Nossa Padaria' } },
+    { path: '/', component: App, meta: { title: 'Padaria Três Fornadas | Pães, cucas e café em Joinville' } },
+    { path: '/menu', component: () => import('./pages/MenuPage.vue'), meta: { title: 'Padaria Três Fornadas | Cardápio' } },
+    { path: '/our-bakery', component: () => import('./pages/BakeryPage.vue'), meta: { title: 'Padaria Três Fornadas | Nossa padaria' } },
   ],
   scrollBehavior(to, from, savedPosition) {
     if (to.path === from.path && !to.hash && !savedPosition) return undefined
@@ -39,7 +40,7 @@ const router = createRouter({
 })
 
 router.afterEach(to => {
-  document.title = String(to.meta.title || 'Sunday Crumb')
+  document.title = String(to.meta.title || site.brand.name)
 })
 
 createApp({ render: () => h(RouterView) }).use(router).mount('#app')

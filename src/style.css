@@ -158,7 +158,8 @@ img{
   flex:none
 }
 .site-header__logo img{
-  width:100%
+  width:100%;
+  height:auto
 }
 .site-header__nav{
   display:flex;
@@ -236,7 +237,7 @@ img{
   height:auto;
   left:33%;
   top:27%;
-  filter:drop-shadow(0 20px 15px rgba(0,0,0,.08))
+  filter:drop-shadow(0 26px 22px rgba(4,22,70,.38))
 }
 .hero__sticker{
   position:absolute;
@@ -771,10 +772,6 @@ img{
   font:400 12px 'Lilita One';
   cursor:pointer
 }
-.site-footer__form-message{
-  font-size:13px;
-  margin:8px 0
-}
 .site-footer__wordmark{
   position:relative;
   height:420px;
@@ -782,7 +779,7 @@ img{
 }
 .site-footer__wordmark>span{
   display:block;
-  font:400 clamp(230px,29vw,445px)/.9 'Lilita One';
+  font:400 calc(clamp(230px,29vw,445px) * var(--word-scale,1))/.9 'Lilita One';
   letter-spacing:-.07em;
   text-align:center;
   white-space:nowrap
@@ -983,7 +980,7 @@ img{
   width:320px
 }
 .site-footer__wordmark>span{
-  font-size:27vw
+  font-size:calc(27vw * var(--word-scale,1))
 }
 
 }
@@ -1357,7 +1354,7 @@ img{
   margin-top:38px
 }
 .site-footer__wordmark>span{
-  font-size:clamp(110px,29vw,180px);
+  font-size:calc(clamp(110px,29vw,180px) * var(--word-scale,1));
   letter-spacing:-.075em
 }
 .site-footer__deco{
@@ -1440,7 +1437,7 @@ img{
   height:750px
 }
 .site-footer__wordmark>span{
-  font-size:27vw
+  font-size:calc(27vw * var(--word-scale,1))
 }
 
 }
@@ -1451,7 +1448,7 @@ img{
 }
 
 .product-card__image{
-  background:var(--blue) url('/assets/images/product-backdrop.png') center/cover no-repeat;
+  background:var(--blue) url('/assets/images/product-backdrop.webp') center/cover no-repeat;
   display:flex;
   align-items:center;
   justify-content:center
@@ -1683,7 +1680,7 @@ img{
   padding-left:20px
 }
 .site-footer__wordmark>span{
-  font-size:clamp(115px,30vw,190px)
+  font-size:calc(clamp(115px,30vw,190px) * var(--word-scale,1))
 }
 
 }
@@ -1897,7 +1894,7 @@ img{
     margin-top:calc(211px - 16.25vw)
   }
   .site-footer__wordmark>span{
-    font-size:clamp(372px,calc(31.25vw - 28px),422px);
+    font-size:calc(clamp(372px,calc(31.25vw - 28px),422px) * var(--word-scale,1));
     line-height:1.2;
     letter-spacing:-.045em
   }
@@ -2043,7 +2040,7 @@ img{
   .site-footer__wordmark>span{
     width:335px;
     margin-inline:auto;
-    font-size:110px;
+    font-size:calc(110px * var(--word-scale,1));
     line-height:1.2
   }
   .site-footer__deco--pastry{
@@ -2516,7 +2513,7 @@ img{
   bottom:0;
   left:50%;
   width:max-content;
-  font-size:31.37cqw;
+  font-size:calc(31.37cqw * var(--word-scale,1));
   line-height:1.2;
   letter-spacing:-.045em;
   transform:translateX(-50%)
@@ -2565,7 +2562,7 @@ img{
 }
 @media(max-width:600px){
   .site-footer__wordmark{height:117px;aspect-ratio:auto}
-  .site-footer__wordmark>span{font-size:110px;letter-spacing:-.075em;transform:translateX(-50%) scaleX(1.04)}
+  .site-footer__wordmark>span{font-size:calc(110px * var(--word-scale,1));letter-spacing:-.075em;transform:translateX(-50%) scaleX(1.04)}
   .site-footer__deco--pastry{left:17%;top:84%;width:18%}
   .site-footer__deco--bag{left:50%;top:50%;width:18%}
 }
@@ -2963,3 +2960,34 @@ img{
 .sticker-ticker.animations-offscreen .sticker-ticker__track{animation-play-state:paused}
 .hero__background{transition:none}
 @media(prefers-reduced-motion:reduce){.hero__background{transform:none}}
+
+/* Faixa de demonstração (site.demo). Fica dentro do header fixo para não empurrar o hero. */
+.site-header__demo{
+  margin:0;
+  padding:6px 16px;
+  background:var(--lime);
+  color:var(--navy);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.35;
+  text-align:center
+}
+
+/* Produto sem recorte (product.framed): foto com fundo dentro de uma moldura creme. */
+.product-card--framed .product-card__product>img{
+  object-fit:cover;
+  border:6px solid var(--cream);
+  border-radius:18px;
+  box-shadow:0 12px 26px rgba(16,42,86,.35);
+  transform:rotate(-3deg)
+}
+.product-card--framed .product-card__shadow{display:none}
+/* Com a faixa de demonstração, o título desce a altura da faixa para não ficar sob o header. */
+body:has(.site-header--demo) .hero__title{translate:0 30px}
+@media(max-width:809px){
+  body:has(.site-header--demo) .hero__title{translate:0 46px}
+}
+/* No celular, o título dos mais vendidos quebra linha em vez de vazar da tela. */
+@media(max-width:809px){
+  .best-seller__intro h2{white-space:normal}
+}

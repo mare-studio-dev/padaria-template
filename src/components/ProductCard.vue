@@ -10,7 +10,7 @@ withDefaults(defineProps<{ product: Product; variant?: 'home' | 'menu'; alt?: st
 </script>
 
 <template>
-  <article class="product-card" :class="{ 'menu-product': variant === 'menu' }">
+  <article class="product-card" :class="{ 'menu-product': variant === 'menu', 'product-card--framed': product.framed }">
     <div class="product-card__image">
       <span class="product-ribbon product-ribbon--back" aria-hidden="true" v-html="productRibbonBack"></span>
       <span class="product-card__product">

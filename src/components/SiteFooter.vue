@@ -2,8 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import type { SiteConfig } from '../config/site'
 
-const props = defineProps<{ site: SiteConfig }>()
-const newsletterMessage = ref('')
+defineProps<{ site: SiteConfig }>()
 const wordmark = ref<HTMLElement | null>(null)
 let stopNudge: (() => void) | undefined
 
@@ -96,9 +95,6 @@ onMounted(() => {
 
 onUnmounted(() => stopNudge?.())
 
-function handleSignup() {
-  newsletterMessage.value = props.site.labels.newsletterUnavailable
-}
 </script>
 
 <template>
@@ -113,28 +109,29 @@ function handleSignup() {
         </div>
         <div class="site-footer__group">
           <h3>{{ site.footer.connect }}</h3>
-          <a v-if="site.contact.email" :href="`mailto:${site.contact.email}`">E-mail</a>
-          <a v-if="site.contact.phone" :href="`tel:${site.contact.phone}`">Telefone</a>
-          <a v-if="site.contact.whatsapp" :href="`https://wa.me/${site.contact.whatsapp}`" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <p v-if="!site.contact.email && !site.contact.phone && !site.contact.whatsapp">{{ site.labels.contactPending }}</p>
+          <a v-if="site.contact.whatsapp" :href="site.links.order" target="_blank" rel="noopener noreferrer">{{ site.labels.whatsapp }}</a>
+          <a v-if="site.contact.phone" :href="`tel:${site.contact.phone}`">{{ site.labels.phone }}</a>
+          <a v-if="site.contact.email" :href="`mailto:${site.contact.email}`">{{ site.labels.email }}</a>
+          <a v-if="site.contact.instagram" :href="site.contact.instagram" target="_blank" rel="noopener noreferrer">{{ site.labels.instagram }}</a>
+          <p v-if="!site.contact.email && !site.contact.phone && !site.contact.whatsapp && !site.contact.instagram">{{ site.labels.contactPending }}</p>
         </div>
         <div class="site-footer__group">
           <h3>{{ site.footer.visit }}</h3>
           <p>{{ site.visit.address }}</p>
+          <p v-if="site.visit.district">{{ site.visit.district }}</p>
           <p v-for="hours in site.footer.hours" :key="hours">{{ hours }}</p>
         </div>
         </nav>
-        <div class="site-footer__signup">
+        <div v-if="site.links.newsletter" class="site-footer__signup">
         <p>{{ site.footer.signup }}</p>
-        <form method="post" @submit.prevent="handleSignup">
+        <form method="post" :action="site.links.newsletter">
           <label class="sr-only" for="newsletter-email">{{ site.labels.newsletterEmail }}</label>
           <input id="newsletter-email" type="email" name="email" required :placeholder="site.labels.newsletterPlaceholder" autocomplete="email" />
           <button type="submit">{{ site.labels.newsletterSubmit }}</button>
         </form>
-        <p v-if="newsletterMessage" class="site-footer__form-message" role="status">{{ newsletterMessage }}</p>
         </div>
       </div>
-      <div ref="wordmark" class="site-footer__wordmark" aria-hidden="true">
+      <div ref="wordmark" class="site-footer__wordmark" aria-hidden="true" :style="{ '--word-scale': Math.min(1, 5.4 / site.brand.footerWord.length) }">
         <span>{{ site.brand.footerWord }}</span>
         <img class="site-footer__deco site-footer__deco--bread" data-x="0.31" data-y="0.25" :src="site.decorations.footer.bread" alt="" draggable="false" />
         <img class="site-footer__deco site-footer__deco--cookie" data-x="0.87" data-y="0.29" :src="site.decorations.footer.cookie" alt="" draggable="false" />
@@ -144,12 +141,10 @@ function handleSignup() {
       </div>
       <div class="site-footer__bottom">
         <span>{{ site.footer.credit }}</span>
-        <div>
+        <div v-if="site.links.privacy || site.links.terms">
           <a v-if="site.links.privacy" :href="site.links.privacy">{{ site.labels.legalPrivacy }}</a>
-          <span v-else>{{ site.labels.legalPrivacy }}</span>
-          <span aria-hidden="true">·</span>
+          <span v-if="site.links.privacy && site.links.terms" aria-hidden="true">·</span>
           <a v-if="site.links.terms" :href="site.links.terms">{{ site.labels.legalTerms }}</a>
-          <span v-else>{{ site.labels.legalTerms }}</span>
         </div>
       </div>
     </div>

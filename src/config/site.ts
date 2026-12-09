@@ -5,29 +5,36 @@ export interface Product {
   description: string
   price: string
   image: string
+  /** Foto com fundo (sem recorte): o card mostra a imagem dentro de uma moldura. */
+  framed?: boolean
 }
 
 export interface SiteConfig {
   theme: Record<'blue' | 'cream' | 'navy' | 'lime' | 'paleBlue', string>
   brand: { name: string; logo: string; footerWord: string }
+  /** Faixa de demonstração. Apague o bloco inteiro no site de um cliente. */
+  demo?: { message: string; whatsappMessage: string }
   links: {
     menu: string
     bakery: string
     order: string
+    /** Encomendas grandes (festas, bandejas). */
+    catering: string
+    newsletter: string
     privacy: string
     terms: string
   }
   contact: { email: string; phone: string; whatsapp: string; instagram: string; maps: string }
-  labels: { order: string; home: string; bakery: string; menu: string; openNavigation: string; closeNavigation: string; mainNavigation: string; cardStack: string; photoStack: string; carousel: string; card: string; photo: string; of: string; menuCategories: string; loadMore: string; freshCounter: string; newsletterEmail: string; newsletterPlaceholder: string; newsletterSubmit: string; newsletterUnavailable: string; legalPrivacy: string; legalTerms: string; contactPending: string }
-  hero: { lineOne: string; lineTwo: string; description: string; button: string; background: string; pastry: string }
-  story: { title: string[]; paragraphs: string[]; image: string; button: string }
+  labels: { order: string; home: string; bakery: string; menu: string; openNavigation: string; closeNavigation: string; mainNavigation: string; cardStack: string; photoStack: string; carousel: string; card: string; photo: string; of: string; menuCategories: string; loadMore: string; freshCounter: string; newsletterEmail: string; newsletterPlaceholder: string; newsletterSubmit: string; legalPrivacy: string; legalTerms: string; contactPending: string; email: string; phone: string; whatsapp: string; instagram: string }
+  hero: { lineOne: string; lineTwo: string; description: string; button: string; background: string; pastry: string; pastryAlt: string }
+  story: { title: string[]; paragraphs: string[]; image: string; imageAlt: string; button: string }
   bestSellers: { title: string; description: string; button: string; products: Product[] }
   ordering: { title: string; description: string; cards: { title: string; description: string; image: string; button: string; href: string }[] }
-  visit: { title: string; image: string; address: string; description: string; hours: { days: string; time: string }[]; button: string }
+  visit: { title: string; image: string; imageAlt: string; address: string; district: string; description: string; hours: { days: string; time: string }[]; button: string }
   faq: { title: string; button: string; items: { question: string; answer: string }[] }
   gallery: { title: string; button: string; images: { src: string; alt: string }[] }
-  menu: { title: string[]; categories: { id: string; label: string; description: string; icon: string }[]; products: Product[] }
-  bakery: { title: string[]; heroImage: string; story: { title: string[]; paragraphs: string[]; image: string }; process: { title: string[]; description: string; cards: { title: string; description: string; image: string }[] }; visit: { title: string[]; description: string; sticker: string; directions: string; menu: string } }
+  menu: { title: string[]; heroProduct: string; heroAlt: string; categories: { id: string; label: string; description: string; icon: string }[]; products: Product[] }
+  bakery: { title: string[]; heroImage: string; heroAlt: string; story: { title: string[]; paragraphs: string[]; image: string; imageAlt: string }; process: { title: string[]; description: string; cards: { title: string; description: string; image: string }[] }; visit: { title: string[]; description: string; sticker: string; directions: string; menu: string } }
   decorations: {
     heroClub: string
     heroCroissant: string
@@ -45,7 +52,50 @@ export interface SiteConfig {
 const image = (name: string) => `/assets/images/${name}`
 const sticker = (name: string) => `/assets/stickers/${name}`
 const price = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
-const contact = { email: '', phone: '', whatsapp: '', instagram: '', maps: '' }
+
+const brandName = 'Padaria Três Fornadas'
+
+const contact = {
+  email: '',
+  phone: '+5547999518848',
+  whatsapp: '5547999518848',
+  instagram: '',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Bom+Retiro%2C+Joinville+-+SC',
+}
+
+const demo: SiteConfig['demo'] = {
+  message: `Este é um site de demonstração. A ${brandName} é fictícia.`,
+  whatsappMessage: 'Oi! Vi o modelo de site de padaria e quero um assim para o meu negócio.',
+}
+
+/** Link de WhatsApp com mensagem pronta. Sem número cadastrado, leva para a seção "Como pedir". */
+export function whatsappLink(message: string): string {
+  if (!contact.whatsapp) return '/#ordering-section'
+  const override = (demo as SiteConfig['demo'])?.whatsappMessage
+  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(override ?? message)}`
+}
+
+const orderMessage = 'Oi! Quero fazer um pedido na Três Fornadas.'
+const partyMessage = 'Oi! Quero encomendar para uma festa. Pode me passar as opções e os valores?'
+
+const products = {
+  paoFrances: { id: 'pao-frances', category: 'bread', name: 'Pão francês', price: `${price(19.9)}/kg`, description: 'Casca que estala e miolo macio. Sai às 6h, às 11h e às 16h.', image: image('product-pao-frances.webp'), framed: true },
+  paoLeite: { id: 'pao-leite', category: 'bread', name: 'Pão de leite', price: price(13.9), description: 'Fofinho, levemente adocicado, em gomos fáceis de dividir.', image: image('product-pao-leite.webp') },
+  paoCaseiro: { id: 'pao-caseiro', category: 'bread', name: 'Pão caseiro', price: price(15.9), description: 'Massa de leite, sovada à mão, do jeito que a vó fazia.', image: image('product-pao-caseiro.webp') },
+  paoIntegral: { id: 'pao-integral', category: 'bread', name: 'Pão integral com sementes', price: price(17.9), description: 'Farinha integral, linhaça, girassol e gergelim.', image: image('product-pao-integral.webp') },
+  cucaBanana: { id: 'cuca-banana', category: 'pastries', name: 'Cuca de banana', price: price(32), description: 'Massa amanteigada, banana madura e muita farofa de canela.', image: image('product-cuca-banana.webp'), framed: true },
+  cucaUva: { id: 'cuca-uva', category: 'pastries', name: 'Cuca de uva', price: price(34), description: 'Uvas inteiras e farofa crocante. A favorita do sábado.', image: image('product-cuca-uva.webp'), framed: true },
+  sonho: { id: 'sonho', category: 'pastries', name: 'Sonho de creme', price: price(7.5), description: 'Massa leve, recheio generoso de creme e açúcar por cima.', image: image('product-sonho.webp') },
+  boloFuba: { id: 'bolo-fuba', category: 'pastries', name: 'Bolo de fubá', price: price(28), description: 'Bolo inteiro, úmido por dentro, para acompanhar o café da tarde.', image: image('product-bolo-fuba.webp'), framed: true },
+  rosca: { id: 'rosca', category: 'pastries', name: 'Rosca trançada', price: price(22), description: 'Massa doce amanteigada, trançada à mão e pincelada com gema.', image: image('product-rosca.webp') },
+  paoQueijo: { id: 'pao-queijo', category: 'savory', name: 'Pão de queijo (6 unidades)', price: price(12), description: 'Polvilho e queijo meia cura, assado na hora em que você pede.', image: image('product-pao-queijo.webp') },
+  coxinha: { id: 'coxinha', category: 'savory', name: 'Coxinha de frango', price: price(8.5), description: 'Frango desfiado com tempero da casa e casquinha bem crocante.', image: image('product-coxinha.webp') },
+  quibe: { id: 'quibe', category: 'savory', name: 'Quibe frito', price: price(7.5), description: 'Trigo e carne temperados com hortelã. Vai bem com uma gota de limão.', image: image('product-quibe.webp') },
+  misto: { id: 'misto-quente', category: 'savory', name: 'Misto quente na chapa', price: price(12.9), description: 'Pão francês, presunto e queijo derretido, dourado na manteiga.', image: image('product-misto-quente.webp'), framed: true },
+  cafe: { id: 'cafe-passado', category: 'drinks', name: 'Café passado', price: price(5), description: 'Coado no pano, de hora em hora. Pode pedir para levar.', image: image('product-cafe-passado.webp') },
+  cappuccino: { id: 'cappuccino', category: 'drinks', name: 'Cappuccino', price: price(9), description: 'Café, leite vaporizado e uma pitada de canela.', image: image('product-cappuccino.webp') },
+  suco: { id: 'suco-laranja', category: 'drinks', name: 'Suco de laranja', price: price(10), description: 'Laranja espremida na hora, sem açúcar e sem gelo, se preferir.', image: image('product-suco-laranja.webp'), framed: true },
+} satisfies Record<string, Product>
 
 export const site: SiteConfig = {
   theme: {
@@ -55,157 +105,148 @@ export const site: SiteConfig = {
     lime: '#e5f36d',
     paleBlue: '#d6edff',
   },
-  brand: { name: 'Sunday Crumb', logo: image('logo.svg'), footerWord: 'CRUMB' },
+  brand: { name: brandName, logo: image('logo.svg'), footerWord: 'FORNADAS' },
+  demo,
   links: {
     menu: '/menu',
     bakery: '/our-bakery',
-    order: '/#ordering-section',
+    order: whatsappLink(orderMessage),
+    catering: whatsappLink(partyMessage),
+    newsletter: '',
     privacy: '',
     terms: '',
   },
   contact,
   labels: {
-    order: 'Faça sua encomenda', home: 'Início', bakery: 'Nossa padaria', menu: 'Cardápio',
+    order: 'Faça seu pedido', home: 'Início', bakery: 'Nossa padaria', menu: 'Cardápio',
     openNavigation: 'Abrir menu', closeNavigation: 'Fechar menu', mainNavigation: 'Navegação principal',
     cardStack: 'Pilha de cartões', photoStack: 'Galeria de fotos', carousel: 'carrossel',
     card: 'Cartão', photo: 'Foto', of: 'de', menuCategories: 'Categorias do cardápio',
-    loadMore: 'Ver mais', freshCounter: 'Saindo do forno.',
+    loadMore: 'Ver mais', freshCounter: 'Acabou de sair do forno.',
     newsletterEmail: 'Endereço de e-mail', newsletterPlaceholder: 'seu@email.com',
-    newsletterSubmit: 'CADASTRAR', newsletterUnavailable: 'Cadastro indisponível por enquanto.',
-    legalPrivacy: 'Política de privacidade', legalTerms: 'Termos e condições', contactPending: 'Contato em breve',
+    newsletterSubmit: 'QUERO RECEBER',
+    legalPrivacy: 'Política de privacidade', legalTerms: 'Termos de uso', contactPending: 'Contato em breve',
+    email: 'E-mail', phone: 'Telefone', whatsapp: 'WhatsApp', instagram: 'Instagram',
   },
   hero: {
-    lineOne: 'Pão quentinho,',
-    lineTwo: 'dia feliz.',
-    description: 'Uma padaria de bairro com pães de fermentação lenta, doces amanteigados e bons motivos para dar uma passadinha.',
-    button: 'Explore o cardápio',
-    background: image('hero-background.png'),
-    pastry: image('hero-croissant.png'),
+    lineOne: 'Três fornadas,',
+    lineTwo: 'todo dia.',
+    description: 'Pão francês saindo às 6h, às 11h e às 16h, cuca de receita de família e café passado na hora, aqui no Bom Retiro.',
+    button: 'Ver o cardápio',
+    background: image('hero-background.webp'),
+    pastry: image('hero-pao.webp'),
+    pastryAlt: 'Pão caseiro dourado, de casca brilhante, recém-saído do forno',
   },
   story: {
-    title: ['Um pouco de farinha.', 'Muito de domingo.'],
+    title: ['O pão sai quente.', 'A conversa também.'],
     paragraphs: [
-      'Somos a Sunday Crumb, uma padaria de bairro para manhãs sem pressa, cafés rápidos e aquele doce que não sai da cabeça.',
-      'Damos tempo à massa, caprichamos na casca dos pães e sempre guardamos uma surpresa no balcão. Venha pelo seu favorito. Saia com um novo.',
+      'A Três Fornadas é a padaria da esquina do Bom Retiro. Quem chega às 6h encontra o pão ainda estalando no cesto, o café pingando no coador e alguém do bairro contando a novidade do dia.',
+      'Fazemos tudo aqui mesmo, em fornadas pequenas: pão francês três vezes por dia, cuca no fim de semana e salgado frito na hora do lanche. Se você vier sempre, a gente já separa o seu.',
     ],
-    image: image('baker.png'),
-    button: 'Nossa padaria',
+    image: image('historia-padeiro.webp'),
+    imageAlt: 'Padeiro cuidando do forno a lenha, com as brasas acesas',
+    button: 'Conheça a padaria',
   },
   bestSellers: {
-    title: 'Os queridinhos da casa',
-    description: 'Camadas douradas. Miolo macio. Bons motivos para voltar sempre.',
-    button: 'Explore o cardápio',
-    products: [
-      { id: 'olive-loaf', category: 'bread', name: 'Pão de azeitona e alecrim', description: 'Fermentação lenta, azeitonas e alecrim.', price: price(9.5), image: image('product-olive-loaf.png') },
-      { id: 'pain-au-chocolat', category: 'pastry', name: 'Pain au chocolat', description: 'Massa folhada com duas barras de chocolate amargo.', price: price(5.5), image: image('product-pain-au-chocolat.png') },
-      { id: 'spinach-feta', category: 'savoury', name: 'Folhado de espinafre e feta', description: 'Massa dourada, espinafre e queijo feta cremoso.', price: price(6.5), image: image('product-spinach-feta.png') },
-      { id: 'tomato-toastie', category: 'savoury', name: 'Tostado de tomate e queijo', description: 'Pão de fermentação natural, tomate e cheddar derretido.', price: price(9), image: image('product-tomato-toastie.png') },
-      { id: 'butter-croissant', category: 'pastry', name: 'Croissant de manteiga', description: 'Camadas douradas e um interior bem amanteigado.', price: price(4.5), image: image('product-butter-croissant.png') },
-      { id: 'cookie', category: 'cookie', name: 'Cookie de chocolate', description: 'Bordas crocantes, centro macio e pedaços de chocolate.', price: price(3.5), image: image('product-cookie.png') },
-    ],
+    title: 'Os que somem primeiro',
+    description: 'Os pedidos de sempre da vizinhança. Chegue cedo, porque alguns acabam antes do almoço.',
+    button: 'Ver o cardápio',
+    products: [products.paoFrances, products.cucaBanana, products.coxinha, products.sonho, products.paoQueijo, products.cappuccino],
   },
   ordering: {
-    title: 'Como pedir',
-    description: 'Passe para escolher os quitutes do dia ou planeje uma encomenda maior.',
+    title: 'Do balcão para a sua mesa',
+    description: 'Escolha na hora, aqui na padaria, ou combine com a gente uma encomenda para o seu café ou a sua festa.',
     cards: [
-      { title: 'Visite a padaria.', description: 'Passe para buscar pães, doces e café fresquinhos. Escolha no balcão enquanto houver fornada.', image: image('order-visit.webp'), button: 'Ver o cardápio', href: '/menu' },
-      { title: 'Encomendas maiores.', description: 'Planeje com pelo menos 48 horas de antecedência. Informe a data e a quantidade de pessoas para combinarmos os detalhes.', image: image('order-large.webp'), button: 'Fale sobre sua encomenda', href: contact.email ? `mailto:${contact.email}?subject=Encomenda` : '' },
+      { title: 'Passe no balcão.', description: 'Pão quente nas três fornadas, cucas, salgados e café. É só chegar e escolher o que está na vitrine.', image: image('encomenda-balcao.webp'), button: 'Ver o cardápio', href: '/menu' },
+      { title: 'Encomende pelo WhatsApp.', description: 'Bandejas de salgados, cucas inteiras e mesas de café para festas e reuniões. Peça com 48 horas de antecedência.', image: image('encomenda-festa.webp'), button: 'Chamar no WhatsApp', href: whatsappLink(partyMessage) },
     ],
   },
   visit: {
-    title: 'Pode entrar.',
-    image: image('storefront.jpg'),
-    address: 'Endereço em breve',
-    description: 'Um café pela manhã, um doce quentinho e um pão para levar. A gente se vê no balcão.',
+    title: 'Entra, que tá quentinho.',
+    image: image('fachada.webp'),
+    imageAlt: 'Vitrine de padaria com pães e salgados e plaquinhas de preço',
+    address: 'Rua do Trigo, 300',
+    district: 'Bom Retiro, Joinville (SC)',
+    description: 'Fica no Bom Retiro, em Joinville. Tem mesinha para o café da manhã, estacionamento na rua e pão fresco o dia inteiro. Passe para dar um oi.',
     hours: [
-      { days: 'Terça a sexta', time: '7h às 15h' },
-      { days: 'Sábado e domingo', time: '8h às 14h' },
-      { days: 'Segunda-feira', time: 'Fechado' },
+      { days: 'Segunda a sexta', time: '6h às 20h' },
+      { days: 'Sábado', time: '6h às 18h' },
+      { days: 'Domingo', time: '7h às 12h' },
     ],
     button: 'Como chegar',
   },
   faq: {
-    title: 'Dúvidas que sempre aparecem.',
-    button: 'Como encomendar',
+    title: 'Perguntas de balcão.',
+    button: 'Fazer encomenda',
     items: [
-      { question: 'Preciso encomendar antes?', answer: 'Pode passar para escolher pães, doces e café do dia. Para caixas para compartilhar, peça com pelo menos 48 horas de antecedência e aguarde a confirmação da padaria.' },
-      { question: 'Posso retirar uma caixa de doces?', answer: 'Sim. As caixas para compartilhar têm 6 ou 12 unidades. Consulte a disponibilidade, o valor e o horário de retirada antes de confirmar.' },
-      { question: 'Vou encontrar meu favorito?', answer: 'O balcão muda ao longo do dia. Se quiser um produto específico, vale consultar a equipe antes de sair de casa.' },
-      { question: 'E se eu tiver restrições alimentares?', answer: 'Converse com a equipe sobre os ingredientes antes de pedir. Ela pode ajudar com as opções disponíveis no dia.' },
+      { question: 'Que horas sai o pão quentinho?', answer: 'O pão francês sai em três fornadas: às 6h, às 11h e às 16h. Aos domingos, só a primeira, que dura até acabar.' },
+      { question: 'Vocês fazem salgados para festa?', answer: 'Fazemos. Coxinha, quibe, pão de queijo e minissanduíches, em bandejas de 50 ou 100 unidades. Peça com 48 horas de antecedência pelo WhatsApp.' },
+      { question: 'Dá para reservar uma cuca?', answer: 'Dá, sim. As cucas de banana e de uva saem de sexta a domingo. Mande uma mensagem até a véspera, e a sua fica separada no balcão.' },
+      { question: 'Tem opção sem lactose ou sem glúten?', answer: 'Temos pão integral sem leite e algumas opções sem glúten às quartas e aos sábados. Pergunte no balcão, porque a cozinha é compartilhada.' },
     ],
   },
   gallery: {
-    title: 'Siga as migalhas.',
-    button: 'Acompanhe no Instagram',
+    title: 'Do forno para o feed.',
+    button: 'Siga no Instagram',
     images: [
-      { src: image('gallery-1.webp'), alt: 'Amigos dividindo doces de canela e café.' },
-      { src: image('gallery-2.png'), alt: 'Padeiro embrulhando um pão fresco em papel azul no balcão.' },
-      { src: image('gallery-3.webp'), alt: '' },
-      { src: image('gallery-4.webp'), alt: '' },
-      { src: image('gallery-5.webp'), alt: '' },
+      { src: image('galeria-1.webp'), alt: 'Pães recém-assados esfriando nas prateleiras de um carrinho de metal.' },
+      { src: image('galeria-2.webp'), alt: 'Mãos sovando massa de pão sobre a bancada enfarinhada.' },
+      { src: image('galeria-3.webp'), alt: 'Prato de pães de queijo ao lado de uma xícara de café.' },
+      { src: image('galeria-4.webp'), alt: 'Cestos de pães de casca dourada na prateleira da padaria.' },
+      { src: image('galeria-5.webp'), alt: 'Vitrine com pães doces e folhados.' },
     ],
   },
   menu: {
-    title: ['Escolha seu', 'momento feliz.'],
+    title: ['O que tem', 'no balcão hoje.'],
+    heroProduct: 'coxinha',
+    heroAlt: 'Coxinha de frango dourada e crocante',
     categories: [
-      { id: 'all', label: 'Tudo', description: 'Tudo feito para deixar o dia mais gostoso.', icon: sticker('menu-all.svg') },
-      { id: 'bread', label: 'Pães', description: 'Massa sem pressa, casca crocante. Pão de todo dia.', icon: sticker('menu-bread.svg') },
-      { id: 'pastries', label: 'Doces', description: 'Camadas douradas, espirais macias e muita coisa boa.', icon: sticker('menu-pastries.svg') },
-      { id: 'savory', label: 'Salgados', description: 'Um toque de sal, uma casquinha dourada. Almoço resolvido.', icon: sticker('menu-savory.svg') },
-      { id: 'drinks', label: 'Bebidas', description: 'A companhia perfeita para seu doce. Quente ou gelada.', icon: sticker('menu-drinks.svg') },
+      { id: 'all', label: 'Tudo', description: 'O balcão inteiro, da primeira fornada ao café da tarde.', icon: sticker('menu-all.svg') },
+      { id: 'bread', label: 'Pães', description: 'Do pão francês ao integral, feitos aqui todo dia.', icon: sticker('menu-bread.svg') },
+      { id: 'pastries', label: 'Doces', description: 'Cucas, sonhos e bolos para adoçar a tarde.', icon: sticker('menu-pastries.svg') },
+      { id: 'savory', label: 'Salgados', description: 'Fritos e assados na hora do lanche.', icon: sticker('menu-savory.svg') },
+      { id: 'drinks', label: 'Bebidas', description: 'Café passado, cappuccino e suco espremido na hora.', icon: sticker('menu-drinks.svg') },
     ],
     products: [
-      { id: 'seeded-sourdough', category: 'bread', name: 'Pão de fermentação natural com sementes', price: price(9), description: 'Casca dourada, miolo macio, gergelim e sementes de abóbora.', image: image('product-seeded-sourdough.png') },
-      { id: 'everyday-baguette', category: 'bread', name: 'Baguete do dia', price: price(5), description: 'Casca crocante, miolo aerado. Feita para passar manteiga.', image: image('product-everyday-baguette.png') },
-      { id: 'olive-loaf', category: 'bread', name: 'Pão de azeitona e alecrim', price: price(9.5), description: 'Fermentação lenta, azeitonas e alecrim.', image: image('product-olive-loaf.png') },
-      { id: 'pain-au-chocolat', category: 'pastries', name: 'Pain au chocolat', price: price(5.5), description: 'Massa folhada com duas barras de chocolate amargo.', image: image('product-pain-au-chocolat.png') },
-      { id: 'almond-croissant', category: 'pastries', name: 'Croissant de amêndoas', price: price(6), description: 'Creme de amêndoas, lâminas tostadas e açúcar polvilhado.', image: image('product-almond-croissant.png') },
-      { id: 'lemon-slice', category: 'pastries', name: 'Fatia de bolo de limão', price: price(4.5), description: 'Bolo macio com cobertura cítrica.', image: image('product-lemon-slice.png') },
-      { id: 'cheddar-twist', category: 'savory', name: 'Torcido de cheddar', price: price(4.5), description: 'Massa folhada torcida com cheddar marcante.', image: image('product-cheddar-twist.png') },
-      { id: 'spinach-feta', category: 'savory', name: 'Folhado de espinafre e feta', price: price(6.5), description: 'Massa dourada, espinafre e queijo feta cremoso.', image: image('product-spinach-feta.png') },
-      { id: 'tomato-toastie', category: 'savory', name: 'Tostado de tomate e queijo', price: price(9), description: 'Pão de fermentação natural, tomate e cheddar derretido.', image: image('product-tomato-toastie.png') },
-      { id: 'cold-brew', category: 'drinks', name: 'Café extraído a frio', price: price(4.5), description: 'Extração lenta sobre gelo. Suave e cheio de sabor.', image: image('product-cold-brew.png') },
-      { id: 'butter-croissant', category: 'pastries', name: 'Croissant de manteiga', price: price(4.5), description: 'Camadas douradas e um interior bem amanteigado.', image: image('product-butter-croissant.png') },
-      { id: 'cinnamon-bun', category: 'pastries', name: 'Pãozinho de canela', price: price(5), description: 'Espiral macia de canela com cobertura de baunilha.', image: image('product-cinnamon-bun.png') },
-      { id: 'cookie', category: 'pastries', name: 'Cookie de chocolate', price: price(3.5), description: 'Bordas crocantes, centro macio e pedaços de chocolate.', image: image('product-cookie.png') },
-      { id: 'country-sourdough', category: 'bread', name: 'Pão rústico de fermentação natural', price: price(8), description: 'Casca crocante e miolo leve e aerado.', image: image('product-country-sourdough.png') },
-      { id: 'tomato-focaccia', category: 'savory', name: 'Focaccia de tomate e alecrim', price: price(6.5), description: 'Massa aerada com tomate, alecrim e azeite.', image: image('product-tomato-focaccia.png') },
-      { id: 'flat-white', category: 'drinks', name: 'Flat white', price: price(4), description: 'Espresso com leite cremoso e textura delicada.', image: image('product-flat-white.png') },
-      { id: 'espresso', category: 'drinks', name: 'Espresso', price: price(3), description: 'Café intenso com crema dourada.', image: image('product-espresso.png') },
-      { id: 'iced-latte', category: 'drinks', name: 'Latte gelado', price: price(4.5), description: 'Espresso e leite gelado com gelo.', image: image('product-iced-latte.png') },
+      products.paoFrances, products.paoLeite, products.paoCaseiro, products.paoIntegral,
+      products.cucaBanana, products.cucaUva, products.sonho, products.boloFuba, products.rosca,
+      products.paoQueijo, products.coxinha, products.quibe, products.misto,
+      products.cafe, products.cappuccino, products.suco,
     ],
   },
   bakery: {
-    title: ['Pão gostoso.', 'Boa companhia.'],
-    heroImage: image('bakery-hero-loaf.png'),
+    title: ['Pão de bairro.', 'Gente conhecida.'],
+    heroImage: image('nossa-padaria-hero.webp'),
+    heroAlt: 'Rosca trançada dourada, com a casca brilhando',
     story: {
-      title: ['A padaria de', 'todo dia.'],
-      image: image('bakery-story.jpg'),
+      title: ['Uma padaria', 'de esquina.'],
+      image: image('nossa-padaria-historia.webp'),
+      imageAlt: 'Mãos sovando a massa ao lado de uma tigela',
       paragraphs: [
-        'A Sunday Crumb nasceu de uma ideia simples: uma boa padaria faz parte do seu dia. O café no caminho. O pão debaixo do braço. O doce para dividir.',
-        'Somos uma equipe pequena que põe a mão na massa, cuida do forno e enche o balcão de coisas que levaríamos para casa. Gostamos de conhecer seu pedido de sempre e ajudar você a descobrir um novo favorito.',
+        'A Três Fornadas começou com um forno, uma batedeira e uma receita de cuca que veio de família. O bairro foi chegando, pedindo mais pão, e a gente foi aumentando as fornadas.',
+        'Hoje somos uma equipe pequena que acorda antes do sol. Fazemos a massa aqui, conhecemos os clientes pelo nome e sabemos quem leva cinco pães e quem só vem pelo sonho de sexta.',
       ],
     },
     process: {
-      title: ['Mais paciência.', 'Melhor pão.'],
-      description: 'Da primeira dobra à casca dourada, cada fornada recebe o tempo e o cuidado que merece.',
+      title: ['Fermento, forno', 'e madrugada.'],
+      description: 'Às 4h a primeira massa já está descansando. O resto é paciência, mão na massa e o forno no ponto certo.',
       cards: [
-        { title: 'Tempo para a massa', description: 'Deixamos a massa descansar e modelamos cada fornada à mão. A boa casca começa antes do forno.', image: image('bakery-process-1.png') },
-        { title: 'Cuidado em cada dobra', description: 'Uma boa dobra, o corte certo e o tempo no forno. Cada detalhe conta.', image: image('bakery-process-2.png') },
-        { title: 'Fresquinho no balcão', description: 'Pão para o jantar. Um doce para agora. Fornadas frescas para todos os dias.', image: image('bakery-process-3.png') },
+        { title: 'Massa feita aqui', description: 'Farinha, água, sal e fermento, pesados e sovados na própria padaria. Nada chega pronto.', image: image('processo-1.webp') },
+        { title: 'Tempo de descanso', description: 'A massa cresce no seu tempo. É isso que deixa o miolo leve e a casca fininha.', image: image('processo-2.webp') },
+        { title: 'Três vezes ao dia', description: 'Às 6h, às 11h e às 16h, o cesto volta a encher. Por isso o pão está sempre quente.', image: image('processo-3.webp') },
       ],
     },
     visit: {
-      title: ['Venha pelo de sempre.', 'Descubra um novo favorito.'],
-      description: 'Passe no balcão para buscar pães, doces e café fresquinhos. Veja o que saiu do forno e venha nos visitar.',
-      sticker: sticker('ticker-cookie.svg'),
-      directions: 'Visite a padaria',
-      menu: 'Explore o cardápio',
+      title: ['Passe amanhã cedo.', 'A primeira fornada sai às 6h.'],
+      description: 'Venha tomar um café, levar o pão do dia ou conhecer a cuca de sábado. O balcão está sempre aberto para um dedo de prosa.',
+      sticker: sticker('pao-frances-sticker.svg'),
+      directions: 'Como chegar',
+      menu: 'Ver o cardápio',
     },
   },
   decorations: {
-    heroClub: sticker('crumb-club.svg'),
-    heroCroissant: sticker('croissant-sticker.svg'),
+    heroClub: sticker('selo-clube-fornada.svg'),
+    heroCroissant: sticker('cuca-sticker.svg'),
     ribbon: {
       wide: { back: sticker('ribbon-wide-back.svg'), front: sticker('ribbon-wide-front.svg') },
       large: { back: sticker('ribbon-large-back.svg'), front: sticker('ribbon-large-front.svg') },
@@ -214,30 +255,30 @@ export const site: SiteConfig = {
       tablet: { back: sticker('ribbon-tablet-back.svg'), front: sticker('ribbon-tablet-front.svg') },
       phone: { back: sticker('ribbon-phone-back.svg'), front: sticker('ribbon-phone-front.svg') },
     },
-    storyPretzel: sticker('pretzel-sticker.svg'),
+    storyPretzel: sticker('pao-queijo-sticker.svg'),
     ticker: [
-      sticker('crumb-club.svg'), sticker('pretzel-sticker.svg'),
-      sticker('croissant-sticker.svg'), sticker('rolling-pin-sticker.svg'),
-      sticker('bag-sticker.svg'), sticker('sticker-4230726868.svg'),
-      sticker('ticker-cookie.svg'), sticker('ticker-coffee.svg'), sticker('ticker-butter.svg'),
+      sticker('selo-clube-fornada.svg'), sticker('pao-queijo-sticker.svg'),
+      sticker('cuca-sticker.svg'), sticker('rolling-pin-sticker.svg'),
+      sticker('bag-sticker.svg'), sticker('sonho-sticker.svg'),
+      sticker('pao-frances-sticker.svg'), sticker('ticker-coffee.svg'), sticker('ticker-butter.svg'),
     ],
-    galleryBackground: sticker('bread-illustration.svg'),
-    productBackdrop: image('product-backdrop.png'),
-    interiorHeroBackground: image('interior-hero-background.png'),
+    galleryBackground: sticker('trigo-illustration.svg'),
+    productBackdrop: image('product-backdrop.webp'),
+    interiorHeroBackground: image('interior-hero-background.webp'),
     footer: {
-      bread: image('footer-extra.webp'),
-      cookie: image('footer-pastry.webp'),
-      pastry: image('footer-bread.webp'),
-      bag: image('footer-cookie.webp'),
-      club: image('footer-club.webp'),
+      bread: image('footer-pao.webp'),
+      cookie: image('footer-cuca.webp'),
+      pastry: image('footer-sonho.webp'),
+      bag: image('footer-sacola.webp'),
+      club: image('footer-selo.webp'),
     },
   },
   footer: {
     navigation: 'Navegação',
     connect: 'Contato',
-    visit: 'Visite-nos',
-    signup: 'Receba uma dose de alegria.',
-    credit: '© 2026 Sunday Crumb · Template Maré Studio',
-    hours: [],
+    visit: 'Endereço',
+    signup: 'Receba o aviso da cuca de sábado.',
+    credit: `© 2026 ${brandName} · Modelo Maré Studio`,
+    hours: ['Seg. a sex., 6h às 20h', 'Sáb., 6h às 18h', 'Dom., 7h às 12h'],
   },
 }
