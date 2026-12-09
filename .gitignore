@@ -8,6 +8,5 @@ dist/
 .idea/
 *.log
 coverage/
-docs/reverse-engineering/
 .DS_Store
 Thumbs.db

@@ -1,157 +1,30 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
-import type { SiteConfig } from '../config/site'
+import { RouterLink } from 'vue-router'
+import { site } from '../config/site'
+import { linkWhatsApp } from '../lib/util'
+import Selo from './Selo.vue'
 
-const props = defineProps<{ site: SiteConfig }>()
-const newsletterMessage = ref('')
-const wordmark = ref<HTMLElement | null>(null)
-let stopNudge: (() => void) | undefined
-
-onMounted(() => {
-  const root = wordmark.value
-  if (!root) return
-
-  const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-  const pieces = [...root.querySelectorAll<HTMLElement>('.site-footer__deco')].map((element) => ({
-    element,
-    x: Number(element.dataset.x),
-    y: Number(element.dataset.y),
-    dx: 0, dy: 0, dr: 0, vx: 0, vy: 0, vr: 0,
-    tx: 0, ty: 0, tr: 0,
-  }))
-  let frame = 0
-  let previousTime = 0
-
-  function animate(time: number) {
-    const step = Math.min((time - (previousTime || time)) / 16.67, 2)
-    previousTime = time
-    let moving = false
-    for (const piece of pieces) {
-      piece.vx = (piece.vx + (piece.tx - piece.dx) * .035 * step) * Math.pow(.76, step)
-      piece.vy = (piece.vy + (piece.ty - piece.dy) * .035 * step) * Math.pow(.76, step)
-      piece.vr = (piece.vr + (piece.tr - piece.dr) * .035 * step) * Math.pow(.76, step)
-      piece.dx += piece.vx * step
-      piece.dy += piece.vy * step
-      piece.dr += piece.vr * step
-      piece.element.style.setProperty('--nudge-x', `${piece.dx}px`)
-      piece.element.style.setProperty('--nudge-y', `${piece.dy}px`)
-      piece.element.style.setProperty('--nudge-rotation', `${piece.dr}deg`)
-      moving ||= Math.abs(piece.tx - piece.dx) + Math.abs(piece.ty - piece.dy) + Math.abs(piece.vx) + Math.abs(piece.vy) > .08
-    }
-    frame = moving ? requestAnimationFrame(animate) : 0
-    if (!moving) {
-      previousTime = 0
-      for (const piece of pieces) {
-        piece.dx = piece.tx
-        piece.dy = piece.ty
-        piece.dr = piece.tr
-        piece.vx = piece.vy = piece.vr = 0
-        piece.element.style.setProperty('--nudge-x', `${piece.dx}px`)
-        piece.element.style.setProperty('--nudge-y', `${piece.dy}px`)
-        piece.element.style.setProperty('--nudge-rotation', `${piece.dr}deg`)
-      }
-    }
-  }
-
-  function start() {
-    if (!frame) frame = requestAnimationFrame(animate)
-  }
-
-  function reset() {
-    for (const piece of pieces) piece.tx = piece.ty = piece.tr = 0
-    start()
-  }
-
-  function move(event: PointerEvent) {
-    if (!motion.matches || event.pointerType !== 'mouse') return
-    const bounds = root!.getBoundingClientRect()
-    const radius = bounds.width * .15
-    const strength = bounds.width * .105
-    const x = event.clientX - bounds.left
-    const y = event.clientY - bounds.top
-    for (const piece of pieces) {
-      const awayX = piece.x * bounds.width - x
-      const awayY = piece.y * bounds.height - y
-      const distance = Math.hypot(awayX, awayY)
-      const force = Math.pow(Math.max(0, 1 - distance / radius), 1.6) * strength
-      const directionX = distance ? awayX / distance : 0
-      const directionY = distance ? awayY / distance : -1
-      piece.tx = directionX * force
-      piece.ty = directionY * force
-      piece.tr = directionX * force / strength * 16
-    }
-    start()
-  }
-
-  root.addEventListener('pointermove', move)
-  root.addEventListener('pointerleave', reset)
-  motion.addEventListener('change', reset)
-  stopNudge = () => {
-    root.removeEventListener('pointermove', move)
-    root.removeEventListener('pointerleave', reset)
-    motion.removeEventListener('change', reset)
-    cancelAnimationFrame(frame)
-  }
-})
-
-onUnmounted(() => stopNudge?.())
-
-function handleSignup() {
-  newsletterMessage.value = props.site.labels.newsletterUnavailable
-}
+const ano = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="site-footer scallop-top">
-    <div class="site-footer__inner">
-      <div class="site-footer__top">
-        <nav class="site-footer__links" :aria-label="site.labels.mainNavigation">
-        <div class="site-footer__group">
-          <h3>{{ site.footer.navigation }}</h3>
-          <RouterLink :to="site.links.bakery">{{ site.labels.bakery }}</RouterLink>
-          <RouterLink :to="site.links.menu">{{ site.labels.menu }}</RouterLink>
-        </div>
-        <div class="site-footer__group">
-          <h3>{{ site.footer.connect }}</h3>
-          <a v-if="site.contact.email" :href="`mailto:${site.contact.email}`">E-mail</a>
-          <a v-if="site.contact.phone" :href="`tel:${site.contact.phone}`">Telefone</a>
-          <a v-if="site.contact.whatsapp" :href="`https://wa.me/${site.contact.whatsapp}`" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <p v-if="!site.contact.email && !site.contact.phone && !site.contact.whatsapp">{{ site.labels.contactPending }}</p>
-        </div>
-        <div class="site-footer__group">
-          <h3>{{ site.footer.visit }}</h3>
-          <p>{{ site.visit.address }}</p>
-          <p v-for="hours in site.footer.hours" :key="hours">{{ hours }}</p>
-        </div>
-        </nav>
-        <div class="site-footer__signup">
-        <p>{{ site.footer.signup }}</p>
-        <form method="post" @submit.prevent="handleSignup">
-          <label class="sr-only" for="newsletter-email">{{ site.labels.newsletterEmail }}</label>
-          <input id="newsletter-email" type="email" name="email" required :placeholder="site.labels.newsletterPlaceholder" autocomplete="email" />
-          <button type="submit">{{ site.labels.newsletterSubmit }}</button>
-        </form>
-        <p v-if="newsletterMessage" class="site-footer__form-message" role="status">{{ newsletterMessage }}</p>
-        </div>
+  <footer class="bg-tinta pb-24 text-miolo md:pb-10">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 pt-16 md:grid-cols-[auto_1fr_1fr]">
+      <Selo class="size-28 text-gema" />
+      <div>
+        <p class="titulo text-4xl">{{ site.marca.nome }}</p>
+        <p class="mt-3 text-miolo/80">{{ site.contato.endereco }}, {{ site.contato.bairroCidade }}</p>
       </div>
-      <div ref="wordmark" class="site-footer__wordmark" aria-hidden="true">
-        <span>{{ site.brand.footerWord }}</span>
-        <img class="site-footer__deco site-footer__deco--bread" data-x="0.31" data-y="0.25" :src="site.decorations.footer.bread" alt="" draggable="false" />
-        <img class="site-footer__deco site-footer__deco--cookie" data-x="0.87" data-y="0.29" :src="site.decorations.footer.cookie" alt="" draggable="false" />
-        <img class="site-footer__deco site-footer__deco--pastry" data-x="0.21" data-y="0.81" :src="site.decorations.footer.pastry" alt="" draggable="false" />
-        <img class="site-footer__deco site-footer__deco--bag" data-x="0.69" data-y="0.74" :src="site.decorations.footer.bag" alt="" draggable="false" />
-        <img class="site-footer__deco site-footer__deco--club" data-x="0.50" data-y="0.50" :src="site.decorations.footer.club" alt="" draggable="false" />
-      </div>
-      <div class="site-footer__bottom">
-        <span>{{ site.footer.credit }}</span>
-        <div>
-          <a v-if="site.links.privacy" :href="site.links.privacy">{{ site.labels.legalPrivacy }}</a>
-          <span v-else>{{ site.labels.legalPrivacy }}</span>
-          <span aria-hidden="true">·</span>
-          <a v-if="site.links.terms" :href="site.links.terms">{{ site.labels.legalTerms }}</a>
-          <span v-else>{{ site.labels.legalTerms }}</span>
-        </div>
-      </div>
+      <nav aria-label="Rodapé" class="flex flex-col gap-2 md:items-end">
+        <RouterLink to="/cardapio" class="underline-offset-4 hover:underline">Cardápio</RouterLink>
+        <RouterLink to="/#encomendas" class="underline-offset-4 hover:underline">Encomendas</RouterLink>
+        <a :href="linkWhatsApp(site)" target="_blank" rel="noopener" class="underline-offset-4 hover:underline">WhatsApp</a>
+        <a v-if="site.contato.instagram" :href="`https://instagram.com/${site.contato.instagram}`" target="_blank" rel="noopener" class="underline-offset-4 hover:underline">Instagram</a>
+      </nav>
+    </div>
+    <div class="mx-auto mt-12 flex max-w-6xl flex-wrap justify-between gap-2 border-t border-miolo/20 px-5 pt-6 text-sm text-miolo/70">
+      <p>© {{ ano }} {{ site.marca.nome }}</p>
+      <p>{{ site.rodape.credito }}</p>
     </div>
   </footer>
 </template>
