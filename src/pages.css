@@ -223,3 +223,31 @@
   .site-header__nav{height:auto;min-height:215px}
   .site-header__mobile-remix{margin-top:38px}
 }
+
+/* Página 404: mesmo hero azul das páginas internas, com o adesivo no lugar da foto. */
+.not-found{height:auto;min-height:760px}
+.not-found__content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  padding:190px 20px 150px;
+  text-align:center
+}
+.not-found .hero__title{position:static;width:auto;margin:0}
+.not-found__sticker{
+  width:clamp(150px,18vw,230px);
+  transform:rotate(-7deg);
+  margin:6px 0 4px
+}
+.not-found__text{
+  max-width:34ch;
+  margin:0 0 12px;
+  font-size:20px;
+  line-height:1.45
+}
+@media(max-width:809px){
+  .not-found{min-height:680px}
+  .not-found__content{padding:150px 20px 120px;gap:16px}
+  .not-found__text{font-size:17px}
+}

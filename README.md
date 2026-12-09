@@ -39,7 +39,7 @@ npm run build
 npx wrangler pages deploy dist --project-name <nome-do-projeto>
 ```
 
-O arquivo `public/_redirects` (`/* /index.html 200`) faz as rotas `/menu` e `/our-bakery` funcionarem ao recarregar a página.
+O arquivo `public/_redirects` faz as rotas `/cardapio` e `/nossa-padaria` funcionarem ao recarregar a página (`/* /index.html 200`) e redireciona os endereços antigos `/menu` e `/our-bakery` com 301. O router também redireciona os dois, para o caso de o site rodar fora do Cloudflare Pages.
 
 ## Créditos
 

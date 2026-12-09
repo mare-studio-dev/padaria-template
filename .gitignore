@@ -10,3 +10,6 @@ dist/
 coverage/
 .DS_Store
 Thumbs.db
+
+# O lock do projeto é o package-lock.json (npm). O pnpm recria este arquivo a cada instalação.
+pnpm-lock.yaml

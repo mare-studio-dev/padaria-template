@@ -34,6 +34,7 @@ export interface SiteConfig {
   faq: { title: string; button: string; items: { question: string; answer: string }[] }
   gallery: { title: string; button: string; images: { src: string; alt: string }[] }
   menu: { title: string[]; heroProduct: string; heroAlt: string; categories: { id: string; label: string; description: string; icon: string }[]; products: Product[] }
+  notFound: { title: string[]; description: string; button: string; stickerAlt: string }
   bakery: { title: string[]; heroImage: string; heroAlt: string; story: { title: string[]; paragraphs: string[]; image: string; imageAlt: string }; process: { title: string[]; description: string; cards: { title: string; description: string; image: string }[] }; visit: { title: string[]; description: string; sticker: string; directions: string; menu: string } }
   decorations: {
     heroClub: string
@@ -83,15 +84,15 @@ const products = {
   paoLeite: { id: 'pao-leite', category: 'bread', name: 'Pão de leite', price: price(13.9), description: 'Fofinho, levemente adocicado, em gomos fáceis de dividir.', image: image('product-pao-leite.webp') },
   paoCaseiro: { id: 'pao-caseiro', category: 'bread', name: 'Pão caseiro', price: price(15.9), description: 'Massa de leite, sovada à mão, do jeito que a vó fazia.', image: image('product-pao-caseiro.webp') },
   paoIntegral: { id: 'pao-integral', category: 'bread', name: 'Pão integral com sementes', price: price(17.9), description: 'Farinha integral, linhaça, girassol e gergelim.', image: image('product-pao-integral.webp') },
-  cucaBanana: { id: 'cuca-banana', category: 'pastries', name: 'Cuca de banana', price: price(32), description: 'Massa amanteigada, banana madura e muita farofa de canela.', image: image('product-cuca-banana.webp'), framed: true },
-  cucaUva: { id: 'cuca-uva', category: 'pastries', name: 'Cuca de uva', price: price(34), description: 'Uvas inteiras e farofa crocante. A favorita do sábado.', image: image('product-cuca-uva.webp'), framed: true },
+  cucaBanana: { id: 'cuca-banana', category: 'pastries', name: 'Cuca de banana', price: price(32), description: 'Massa amanteigada, banana madura e muita farofa de canela.', image: image('product-cuca-banana.webp') },
+  cucaUva: { id: 'cuca-uva', category: 'pastries', name: 'Cuca de uva', price: price(34), description: 'Uvas inteiras e farofa crocante. A favorita do sábado.', image: image('product-cuca-uva.webp') },
   sonho: { id: 'sonho', category: 'pastries', name: 'Sonho de creme', price: price(7.5), description: 'Massa leve, recheio generoso de creme e açúcar por cima.', image: image('product-sonho.webp') },
-  boloFuba: { id: 'bolo-fuba', category: 'pastries', name: 'Bolo de fubá', price: price(28), description: 'Bolo inteiro, úmido por dentro, para acompanhar o café da tarde.', image: image('product-bolo-fuba.webp'), framed: true },
+  boloFuba: { id: 'bolo-fuba', category: 'pastries', name: 'Bolo de fubá', price: price(28), description: 'Bolo inteiro, úmido por dentro, para acompanhar o café da tarde.', image: image('product-bolo-fuba.webp') },
   rosca: { id: 'rosca', category: 'pastries', name: 'Rosca trançada', price: price(22), description: 'Massa doce amanteigada, trançada à mão e pincelada com gema.', image: image('product-rosca.webp') },
   paoQueijo: { id: 'pao-queijo', category: 'savory', name: 'Pão de queijo (6 unidades)', price: price(12), description: 'Polvilho e queijo meia cura, assado na hora em que você pede.', image: image('product-pao-queijo.webp') },
   coxinha: { id: 'coxinha', category: 'savory', name: 'Coxinha de frango', price: price(8.5), description: 'Frango desfiado com tempero da casa e casquinha bem crocante.', image: image('product-coxinha.webp') },
   quibe: { id: 'quibe', category: 'savory', name: 'Quibe frito', price: price(7.5), description: 'Trigo e carne temperados com hortelã. Vai bem com uma gota de limão.', image: image('product-quibe.webp') },
-  misto: { id: 'misto-quente', category: 'savory', name: 'Misto quente na chapa', price: price(12.9), description: 'Pão francês, presunto e queijo derretido, dourado na manteiga.', image: image('product-misto-quente.webp'), framed: true },
+  misto: { id: 'misto-quente', category: 'savory', name: 'Misto quente na chapa', price: price(12.9), description: 'Pão francês, presunto e queijo derretido, dourado na manteiga.', image: image('product-misto-quente.webp') },
   cafe: { id: 'cafe-passado', category: 'drinks', name: 'Café passado', price: price(5), description: 'Coado no pano, de hora em hora. Pode pedir para levar.', image: image('product-cafe-passado.webp') },
   cappuccino: { id: 'cappuccino', category: 'drinks', name: 'Cappuccino', price: price(9), description: 'Café, leite vaporizado e uma pitada de canela.', image: image('product-cappuccino.webp') },
   suco: { id: 'suco-laranja', category: 'drinks', name: 'Suco de laranja', price: price(10), description: 'Laranja espremida na hora, sem açúcar e sem gelo, se preferir.', image: image('product-suco-laranja.webp'), framed: true },
@@ -108,8 +109,8 @@ export const site: SiteConfig = {
   brand: { name: brandName, logo: image('logo.svg'), footerWord: 'FORNADAS' },
   demo,
   links: {
-    menu: '/menu',
-    bakery: '/our-bakery',
+    menu: '/cardapio',
+    bakery: '/nossa-padaria',
     order: whatsappLink(orderMessage),
     catering: whatsappLink(partyMessage),
     newsletter: '',
@@ -151,7 +152,7 @@ export const site: SiteConfig = {
     title: 'Os que somem primeiro',
     description: 'Os pedidos de sempre da vizinhança. Chegue cedo, porque alguns acabam antes do almoço.',
     button: 'Ver o cardápio',
-    products: [products.paoFrances, products.cucaBanana, products.coxinha, products.sonho, products.paoQueijo, products.cappuccino],
+    products: [products.coxinha, products.paoFrances, products.cucaBanana, products.sonho, products.paoQueijo, products.cappuccino],
   },
   ordering: {
     title: 'Do balcão para a sua mesa',
@@ -213,6 +214,12 @@ export const site: SiteConfig = {
       products.paoQueijo, products.coxinha, products.quibe, products.misto,
       products.cafe, products.cappuccino, products.suco,
     ],
+  },
+  notFound: {
+    title: ['Essa fornada', 'não existe.'],
+    description: 'O endereço que você abriu não está na nossa vitrine. Volte para o início e escolha um pão fresquinho.',
+    button: 'Voltar para o início',
+    stickerAlt: 'Adesivo de pão de queijo',
   },
   bakery: {
     title: ['Pão de bairro.', 'Gente conhecida.'],

@@ -2973,15 +2973,15 @@ img{
   text-align:center
 }
 
-/* Produto sem recorte (product.framed): foto com fundo dentro de uma moldura creme. */
+/* Produto sem recorte (product.framed): foto com fundo dentro de uma moldura creme.
+   Sem inclinação, como os recortes; 10% menor, ancorada na base, e com a mesma sombra elíptica. */
 .product-card--framed .product-card__product>img{
   object-fit:cover;
   border:6px solid var(--cream);
   border-radius:18px;
-  box-shadow:0 12px 26px rgba(16,42,86,.35);
-  transform:rotate(-3deg)
+  transform:scale(.9);
+  transform-origin:50% 100%
 }
-.product-card--framed .product-card__shadow{display:none}
 /* Com a faixa de demonstração, o título desce a altura da faixa para não ficar sob o header. */
 body:has(.site-header--demo) .hero__title{translate:0 30px}
 @media(max-width:809px){
