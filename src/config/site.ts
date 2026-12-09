@@ -152,7 +152,7 @@ export const site: SiteConfig = {
     title: 'Os que somem primeiro',
     description: 'Os pedidos de sempre da vizinhança. Chegue cedo, porque alguns acabam antes do almoço.',
     button: 'Ver o cardápio',
-    products: [products.paoFrances, products.cucaBanana, products.coxinha, products.sonho, products.paoQueijo, products.cappuccino],
+    products: [products.coxinha, products.paoFrances, products.cucaBanana, products.sonho, products.paoQueijo, products.cappuccino],
   },
   ordering: {
     title: 'Do balcão para a sua mesa',
