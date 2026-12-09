@@ -124,7 +124,7 @@ onUnmounted(() => {
 
 <template>
   <div ref="root">
-      <div class="sticker-ticker" role="region" aria-label="Ilustrações da padaria Sunday Crumb">
+      <div class="sticker-ticker" role="region" :aria-label="`Ilustrações da ${site.brand.name}`">
         <div class="sticker-ticker__inner section-container">
           <div class="sticker-ticker__viewport">
             <div class="sticker-ticker__track" aria-hidden="true">
@@ -139,7 +139,7 @@ onUnmounted(() => {
       <section class="faq section-container">
         <div class="faq__heading" data-reveal>
           <h2 class="display-heading display-heading--small">{{ site.faq.title }}</h2>
-          <WaveButton :href="site.links.order">{{ site.faq.button }}</WaveButton>
+          <WaveButton :href="site.links.catering">{{ site.faq.button }}</WaveButton>
         </div>
         <div class="faq__list" data-reveal>
           <div v-for="(item, index) in site.faq.items" :key="item.question" class="faq__item" :class="{ 'faq__item--open': faqOpen.has(index) }">

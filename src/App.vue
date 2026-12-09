@@ -153,7 +153,7 @@ onUnmounted(() => {
             <source media="(max-width: 1439px)" :srcset="site.decorations.ribbon.small.back" />
             <img :src="site.decorations.ribbon.large.back" alt="" />
           </picture>
-          <img class="hero__croissant" :src="site.hero.pastry" alt="Croissant dourado e uma metade aberta mostrando as camadas" fetchpriority="high" />
+          <img class="hero__croissant" :src="site.hero.pastry" :alt="site.hero.pastryAlt" fetchpriority="high" />
           <div v-if="ribbons" class="hero__ribbon hero__ribbon--front" aria-hidden="true" v-html="ribbons.front"></div>
           <picture v-else-if="ribbonFailed" class="hero__ribbon hero__ribbon--front" aria-hidden="true">
             <source media="(min-width: 1456px)" :srcset="site.decorations.ribbon.wide.front" />
@@ -176,7 +176,7 @@ onUnmounted(() => {
         <h2 class="display-heading story__heading" data-reveal><span v-for="line in site.story.title" :key="line">{{ line }}</span></h2>
         <div class="story__grid">
           <div class="story__image-wrap" data-reveal>
-            <img :src="site.story.image" alt="Padeiro carregando uma bandeja de croissants e doces folhados" loading="lazy" decoding="async" />
+            <img :src="site.story.image" :alt="site.story.imageAlt" loading="lazy" decoding="async" />
           </div>
           <div class="story__copy" data-reveal>
             <img class="story__sticker" :src="site.decorations.storyPretzel" alt="" />
@@ -239,7 +239,7 @@ onUnmounted(() => {
       <section id="visit-section" class="visit section-container">
         <h2 class="display-heading" data-reveal>{{ site.visit.title }}</h2>
         <div class="visit__grid" data-reveal>
-          <img class="visit__image" :src="site.visit.image" alt="Fachada ilustrativa da Sunday Crumb, com porta azul, toldo listrado e pães na vitrine" loading="lazy" decoding="async" />
+          <img class="visit__image" :src="site.visit.image" :alt="site.visit.imageAlt" loading="lazy" decoding="async" />
           <div class="visit__card">
             <h3>{{ site.visit.address }}</h3>
             <p>{{ site.visit.description }}</p>

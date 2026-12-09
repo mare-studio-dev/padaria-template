@@ -63,7 +63,8 @@ onUnmounted(() => {
     @touchmove.prevent
     @wheel.prevent
   ></div>
-  <header class="site-header" :class="{ 'site-header--scrolled': scrolled, 'site-header--open': menuOpen, 'site-header--hidden': hidden && !menuOpen }">
+  <header class="site-header" :class="{ 'site-header--scrolled': scrolled, 'site-header--open': menuOpen, 'site-header--hidden': hidden && !menuOpen, 'site-header--demo': site.demo }">
+    <p v-if="site.demo" class="site-header__demo">{{ site.demo.message }}</p>
     <div class="site-header__inner">
       <RouterLink class="site-header__logo" to="/" :aria-label="`${site.brand.name} — ${site.labels.home}`" @click="closeMenu()">
         <img :src="site.brand.logo" :alt="site.brand.name" />

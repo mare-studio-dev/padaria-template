@@ -1451,7 +1451,7 @@ img{
 }
 
 .product-card__image{
-  background:var(--blue) url('/assets/images/product-backdrop.png') center/cover no-repeat;
+  background:var(--blue) url('/assets/images/product-backdrop.webp') center/cover no-repeat;
   display:flex;
   align-items:center;
   justify-content:center
@@ -2963,3 +2963,15 @@ img{
 .sticker-ticker.animations-offscreen .sticker-ticker__track{animation-play-state:paused}
 .hero__background{transition:none}
 @media(prefers-reduced-motion:reduce){.hero__background{transform:none}}
+
+/* Faixa de demonstração (site.demo). Fica dentro do header fixo para não empurrar o hero. */
+.site-header__demo{
+  margin:0;
+  padding:6px 16px;
+  background:var(--lime);
+  color:var(--navy);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.35;
+  text-align:center
+}
