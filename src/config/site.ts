@@ -55,7 +55,7 @@ export const site: SiteConfig = {
     lime: '#e5f36d',
     paleBlue: '#d6edff',
   },
-  brand: { name: 'Sunday Crumb', logo: image('logo.svg'), footerWord: 'CRUMB' },
+  brand: { name: 'Padaria Três Fornadas', logo: image('logo.svg'), footerWord: 'FORNADAS' },
   links: {
     menu: '/menu',
     bakery: '/our-bakery',
