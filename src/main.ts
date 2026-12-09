@@ -29,6 +29,7 @@ const router = createRouter({
     // Endereços antigos (em inglês) seguem funcionando e mantêm hash e query.
     { path: '/menu', redirect: to => ({ path: '/cardapio', hash: to.hash, query: to.query }) },
     { path: '/our-bakery', redirect: to => ({ path: '/nossa-padaria', hash: to.hash, query: to.query }) },
+    { path: '/:pathMatch(.*)*', component: () => import('./pages/NotFoundPage.vue'), meta: { title: 'Padaria Três Fornadas | Página não encontrada' } },
   ],
   scrollBehavior(to, from, savedPosition) {
     if (to.path === from.path && !to.hash && !savedPosition) return undefined

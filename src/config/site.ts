@@ -34,6 +34,7 @@ export interface SiteConfig {
   faq: { title: string; button: string; items: { question: string; answer: string }[] }
   gallery: { title: string; button: string; images: { src: string; alt: string }[] }
   menu: { title: string[]; heroProduct: string; heroAlt: string; categories: { id: string; label: string; description: string; icon: string }[]; products: Product[] }
+  notFound: { title: string[]; description: string; button: string; stickerAlt: string }
   bakery: { title: string[]; heroImage: string; heroAlt: string; story: { title: string[]; paragraphs: string[]; image: string; imageAlt: string }; process: { title: string[]; description: string; cards: { title: string; description: string; image: string }[] }; visit: { title: string[]; description: string; sticker: string; directions: string; menu: string } }
   decorations: {
     heroClub: string
@@ -213,6 +214,12 @@ export const site: SiteConfig = {
       products.paoQueijo, products.coxinha, products.quibe, products.misto,
       products.cafe, products.cappuccino, products.suco,
     ],
+  },
+  notFound: {
+    title: ['Essa fornada', 'não existe.'],
+    description: 'O endereço que você abriu não está na nossa vitrine. Volte para o início e escolha um pão fresquinho.',
+    button: 'Voltar para o início',
+    stickerAlt: 'Adesivo de pão de queijo',
   },
   bakery: {
     title: ['Pão de bairro.', 'Gente conhecida.'],
