@@ -158,7 +158,8 @@ img{
   flex:none
 }
 .site-header__logo img{
-  width:100%
+  width:100%;
+  height:auto
 }
 .site-header__nav{
   display:flex;
@@ -2989,4 +2990,8 @@ img{
 body:has(.site-header--demo) .hero__title{translate:0 30px}
 @media(max-width:809px){
   body:has(.site-header--demo) .hero__title{translate:0 46px}
+}
+/* No celular, o título dos mais vendidos quebra linha em vez de vazar da tela. */
+@media(max-width:809px){
+  .best-seller__intro h2{white-space:normal}
 }

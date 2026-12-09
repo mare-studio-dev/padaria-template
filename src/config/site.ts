@@ -147,7 +147,7 @@ export const site: SiteConfig = {
     button: 'Conheça a padaria',
   },
   bestSellers: {
-    title: 'O que some primeiro do balcão',
+    title: 'Os que somem primeiro',
     description: 'Os pedidos de sempre da vizinhança. Chegue cedo, porque alguns acabam antes do almoço.',
     button: 'Ver o cardápio',
     products: [products.paoFrances, products.cucaBanana, products.coxinha, products.sonho, products.paoQueijo, products.cappuccino],

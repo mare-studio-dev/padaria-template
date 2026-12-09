@@ -67,7 +67,7 @@ onUnmounted(() => {
     <p v-if="site.demo" class="site-header__demo">{{ site.demo.message }}</p>
     <div class="site-header__inner">
       <RouterLink class="site-header__logo" to="/" :aria-label="`${site.brand.name} — ${site.labels.home}`" @click="closeMenu()">
-        <img :src="site.brand.logo" :alt="site.brand.name" />
+        <img :src="site.brand.logo" :alt="site.brand.name" width="660" height="96" />
       </RouterLink>
       <nav class="site-header__nav" :aria-label="site.labels.mainNavigation">
         <RouterLink :to="site.links.menu">{{ site.labels.menu }}</RouterLink>
