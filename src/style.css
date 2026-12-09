@@ -236,7 +236,7 @@ img{
   height:auto;
   left:33%;
   top:27%;
-  filter:drop-shadow(0 20px 15px rgba(0,0,0,.08))
+  filter:drop-shadow(0 26px 22px rgba(4,22,70,.38))
 }
 .hero__sticker{
   position:absolute;
@@ -782,7 +782,7 @@ img{
 }
 .site-footer__wordmark>span{
   display:block;
-  font:400 clamp(230px,29vw,445px)/.9 'Lilita One';
+  font:400 calc(clamp(230px,29vw,445px) * var(--word-scale,1))/.9 'Lilita One';
   letter-spacing:-.07em;
   text-align:center;
   white-space:nowrap
@@ -983,7 +983,7 @@ img{
   width:320px
 }
 .site-footer__wordmark>span{
-  font-size:27vw
+  font-size:calc(27vw * var(--word-scale,1))
 }
 
 }
@@ -1357,7 +1357,7 @@ img{
   margin-top:38px
 }
 .site-footer__wordmark>span{
-  font-size:clamp(110px,29vw,180px);
+  font-size:calc(clamp(110px,29vw,180px) * var(--word-scale,1));
   letter-spacing:-.075em
 }
 .site-footer__deco{
@@ -1440,7 +1440,7 @@ img{
   height:750px
 }
 .site-footer__wordmark>span{
-  font-size:27vw
+  font-size:calc(27vw * var(--word-scale,1))
 }
 
 }
@@ -1683,7 +1683,7 @@ img{
   padding-left:20px
 }
 .site-footer__wordmark>span{
-  font-size:clamp(115px,30vw,190px)
+  font-size:calc(clamp(115px,30vw,190px) * var(--word-scale,1))
 }
 
 }
@@ -1897,7 +1897,7 @@ img{
     margin-top:calc(211px - 16.25vw)
   }
   .site-footer__wordmark>span{
-    font-size:clamp(372px,calc(31.25vw - 28px),422px);
+    font-size:calc(clamp(372px,calc(31.25vw - 28px),422px) * var(--word-scale,1));
     line-height:1.2;
     letter-spacing:-.045em
   }
@@ -2043,7 +2043,7 @@ img{
   .site-footer__wordmark>span{
     width:335px;
     margin-inline:auto;
-    font-size:110px;
+    font-size:calc(110px * var(--word-scale,1));
     line-height:1.2
   }
   .site-footer__deco--pastry{
@@ -2516,7 +2516,7 @@ img{
   bottom:0;
   left:50%;
   width:max-content;
-  font-size:31.37cqw;
+  font-size:calc(31.37cqw * var(--word-scale,1));
   line-height:1.2;
   letter-spacing:-.045em;
   transform:translateX(-50%)
@@ -2565,7 +2565,7 @@ img{
 }
 @media(max-width:600px){
   .site-footer__wordmark{height:117px;aspect-ratio:auto}
-  .site-footer__wordmark>span{font-size:110px;letter-spacing:-.075em;transform:translateX(-50%) scaleX(1.04)}
+  .site-footer__wordmark>span{font-size:calc(110px * var(--word-scale,1));letter-spacing:-.075em;transform:translateX(-50%) scaleX(1.04)}
   .site-footer__deco--pastry{left:17%;top:84%;width:18%}
   .site-footer__deco--bag{left:50%;top:50%;width:18%}
 }
@@ -2974,4 +2974,19 @@ img{
   font-weight:600;
   line-height:1.35;
   text-align:center
+}
+
+/* Produto sem recorte (product.framed): foto com fundo dentro de uma moldura creme. */
+.product-card--framed .product-card__product>img{
+  object-fit:cover;
+  border:6px solid var(--cream);
+  border-radius:18px;
+  box-shadow:0 12px 26px rgba(16,42,86,.35);
+  transform:rotate(-3deg)
+}
+.product-card--framed .product-card__shadow{display:none}
+/* Com a faixa de demonstração, o título desce a altura da faixa para não ficar sob o header. */
+body:has(.site-header--demo) .hero__title{translate:0 30px}
+@media(max-width:809px){
+  body:has(.site-header--demo) .hero__title{translate:0 46px}
 }

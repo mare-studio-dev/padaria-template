@@ -30,7 +30,7 @@ export interface SiteConfig {
   story: { title: string[]; paragraphs: string[]; image: string; imageAlt: string; button: string }
   bestSellers: { title: string; description: string; button: string; products: Product[] }
   ordering: { title: string; description: string; cards: { title: string; description: string; image: string; button: string; href: string }[] }
-  visit: { title: string; image: string; imageAlt: string; address: string; description: string; hours: { days: string; time: string }[]; button: string }
+  visit: { title: string; image: string; imageAlt: string; address: string; district: string; description: string; hours: { days: string; time: string }[]; button: string }
   faq: { title: string; button: string; items: { question: string; answer: string }[] }
   gallery: { title: string; button: string; images: { src: string; alt: string }[] }
   menu: { title: string[]; heroProduct: string; heroAlt: string; categories: { id: string; label: string; description: string; icon: string }[]; products: Product[] }
@@ -78,22 +78,22 @@ const orderMessage = 'Oi! Quero fazer um pedido na Três Fornadas.'
 const partyMessage = 'Oi! Quero encomendar para uma festa. Pode me passar as opções e os valores?'
 
 const products = {
-  paoFrances: { id: 'pao-frances', category: 'bread', name: 'Pão francês', price: `${price(19.9)}/kg`, description: 'Casca que estala e miolo macio. Sai às 6h, às 11h e às 16h.', image: image('product-pao-frances.webp') },
-  paoMilho: { id: 'pao-milho', category: 'bread', name: 'Pão de milho', price: price(13.9), description: 'Fofinho, levemente adocicado e amarelinho de fubá.', image: image('product-pao-milho.webp') },
+  paoFrances: { id: 'pao-frances', category: 'bread', name: 'Pão francês', price: `${price(19.9)}/kg`, description: 'Casca que estala e miolo macio. Sai às 6h, às 11h e às 16h.', image: image('product-pao-frances.webp'), framed: true },
+  paoLeite: { id: 'pao-leite', category: 'bread', name: 'Pão de leite', price: price(13.9), description: 'Fofinho, levemente adocicado, em gomos fáceis de dividir.', image: image('product-pao-leite.webp') },
   paoCaseiro: { id: 'pao-caseiro', category: 'bread', name: 'Pão caseiro', price: price(15.9), description: 'Massa de leite, sovada à mão, do jeito que a vó fazia.', image: image('product-pao-caseiro.webp') },
   paoIntegral: { id: 'pao-integral', category: 'bread', name: 'Pão integral com sementes', price: price(17.9), description: 'Farinha integral, linhaça, girassol e gergelim.', image: image('product-pao-integral.webp') },
-  cucaBanana: { id: 'cuca-banana', category: 'pastries', name: 'Cuca de banana', price: price(32), description: 'Massa amanteigada, banana madura e muita farofa de canela.', image: image('product-cuca-banana.webp') },
-  cucaUva: { id: 'cuca-uva', category: 'pastries', name: 'Cuca de uva', price: price(34), description: 'Uvas inteiras e farofa crocante. A favorita do sábado.', image: image('product-cuca-uva.webp') },
+  cucaBanana: { id: 'cuca-banana', category: 'pastries', name: 'Cuca de banana', price: price(32), description: 'Massa amanteigada, banana madura e muita farofa de canela.', image: image('product-cuca-banana.webp'), framed: true },
+  cucaUva: { id: 'cuca-uva', category: 'pastries', name: 'Cuca de uva', price: price(34), description: 'Uvas inteiras e farofa crocante. A favorita do sábado.', image: image('product-cuca-uva.webp'), framed: true },
   sonho: { id: 'sonho', category: 'pastries', name: 'Sonho de creme', price: price(7.5), description: 'Massa leve, recheio generoso de creme e açúcar por cima.', image: image('product-sonho.webp') },
-  boloFuba: { id: 'bolo-fuba', category: 'pastries', name: 'Bolo de fubá', price: price(28), description: 'Bolo inteiro, úmido por dentro, para acompanhar o café da tarde.', image: image('product-bolo-fuba.webp') },
-  roscaCoco: { id: 'rosca-coco', category: 'pastries', name: 'Rosca de coco', price: price(22), description: 'Trança macia com cobertura de coco ralado e leite condensado.', image: image('product-rosca-coco.webp') },
+  boloFuba: { id: 'bolo-fuba', category: 'pastries', name: 'Bolo de fubá', price: price(28), description: 'Bolo inteiro, úmido por dentro, para acompanhar o café da tarde.', image: image('product-bolo-fuba.webp'), framed: true },
+  rosca: { id: 'rosca', category: 'pastries', name: 'Rosca trançada', price: price(22), description: 'Massa doce amanteigada, trançada à mão e pincelada com gema.', image: image('product-rosca.webp') },
   paoQueijo: { id: 'pao-queijo', category: 'savory', name: 'Pão de queijo (6 unidades)', price: price(12), description: 'Polvilho e queijo meia cura, assado na hora em que você pede.', image: image('product-pao-queijo.webp') },
   coxinha: { id: 'coxinha', category: 'savory', name: 'Coxinha de frango', price: price(8.5), description: 'Frango desfiado com tempero da casa e casquinha bem crocante.', image: image('product-coxinha.webp') },
-  esfiha: { id: 'esfiha', category: 'savory', name: 'Esfiha de carne', price: price(7.5), description: 'Massa fininha, carne temperada com limão e hortelã.', image: image('product-esfiha.webp') },
-  misto: { id: 'misto-quente', category: 'savory', name: 'Misto quente na chapa', price: price(12.9), description: 'Pão francês, presunto e queijo derretido, dourado na manteiga.', image: image('product-misto-quente.webp') },
+  quibe: { id: 'quibe', category: 'savory', name: 'Quibe frito', price: price(7.5), description: 'Trigo e carne temperados com hortelã. Vai bem com uma gota de limão.', image: image('product-quibe.webp') },
+  misto: { id: 'misto-quente', category: 'savory', name: 'Misto quente na chapa', price: price(12.9), description: 'Pão francês, presunto e queijo derretido, dourado na manteiga.', image: image('product-misto-quente.webp'), framed: true },
   cafe: { id: 'cafe-passado', category: 'drinks', name: 'Café passado', price: price(5), description: 'Coado no pano, de hora em hora. Pode pedir para levar.', image: image('product-cafe-passado.webp') },
   cappuccino: { id: 'cappuccino', category: 'drinks', name: 'Cappuccino', price: price(9), description: 'Café, leite vaporizado e uma pitada de canela.', image: image('product-cappuccino.webp') },
-  suco: { id: 'suco-laranja', category: 'drinks', name: 'Suco de laranja', price: price(10), description: 'Laranja espremida na hora, sem açúcar e sem gelo, se preferir.', image: image('product-suco-laranja.webp') },
+  suco: { id: 'suco-laranja', category: 'drinks', name: 'Suco de laranja', price: price(10), description: 'Laranja espremida na hora, sem açúcar e sem gelo, se preferir.', image: image('product-suco-laranja.webp'), framed: true },
 } satisfies Record<string, Product>
 
 export const site: SiteConfig = {
@@ -129,12 +129,12 @@ export const site: SiteConfig = {
   },
   hero: {
     lineOne: 'Três fornadas,',
-    lineTwo: 'todo santo dia.',
+    lineTwo: 'todo dia.',
     description: 'Pão francês saindo às 6h, às 11h e às 16h, cuca de receita de família e café passado na hora, aqui no Bom Retiro.',
     button: 'Ver o cardápio',
     background: image('hero-background.webp'),
     pastry: image('hero-pao.webp'),
-    pastryAlt: 'Pães franceses dourados, recém-saídos do forno',
+    pastryAlt: 'Pão caseiro dourado, de casca brilhante, recém-saído do forno',
   },
   story: {
     title: ['O pão sai quente.', 'A conversa também.'],
@@ -143,7 +143,7 @@ export const site: SiteConfig = {
       'Fazemos tudo aqui mesmo, em fornadas pequenas: pão francês três vezes por dia, cuca no fim de semana e salgado frito na hora do lanche. Se você vier sempre, a gente já separa o seu.',
     ],
     image: image('historia-padeiro.webp'),
-    imageAlt: 'Padeiro tirando pães do forno com uma pá de madeira',
+    imageAlt: 'Padeiro cuidando do forno a lenha, com as brasas acesas',
     button: 'Conheça a padaria',
   },
   bestSellers: {
@@ -163,9 +163,10 @@ export const site: SiteConfig = {
   visit: {
     title: 'Entra, que tá quentinho.',
     image: image('fachada.webp'),
-    imageAlt: 'Vitrine de padaria com pães e doces expostos',
-    address: 'Rua do Trigo, 300, Bom Retiro, Joinville (SC)',
-    description: 'Tem mesinha para o café da manhã, estacionamento na rua e pão fresco o dia inteiro. Passe para dar um oi.',
+    imageAlt: 'Vitrine de padaria com pães e salgados e plaquinhas de preço',
+    address: 'Rua do Trigo, 300',
+    district: 'Bom Retiro, Joinville (SC)',
+    description: 'Fica no Bom Retiro, em Joinville. Tem mesinha para o café da manhã, estacionamento na rua e pão fresco o dia inteiro. Passe para dar um oi.',
     hours: [
       { days: 'Segunda a sexta', time: '6h às 20h' },
       { days: 'Sábado', time: '6h às 18h' },
@@ -175,10 +176,10 @@ export const site: SiteConfig = {
   },
   faq: {
     title: 'Perguntas de balcão.',
-    button: 'Encomendar pelo WhatsApp',
+    button: 'Fazer encomenda',
     items: [
       { question: 'Que horas sai o pão quentinho?', answer: 'O pão francês sai em três fornadas: às 6h, às 11h e às 16h. Aos domingos, só a primeira, que dura até acabar.' },
-      { question: 'Vocês fazem salgados para festa?', answer: 'Fazemos. Coxinha, esfiha, pão de queijo e mini-sanduíches, em bandejas de 50 ou 100 unidades. Peça com 48 horas de antecedência pelo WhatsApp.' },
+      { question: 'Vocês fazem salgados para festa?', answer: 'Fazemos. Coxinha, quibe, pão de queijo e mini-sanduíches, em bandejas de 50 ou 100 unidades. Peça com 48 horas de antecedência pelo WhatsApp.' },
       { question: 'Dá para reservar uma cuca?', answer: 'Dá, sim. As cucas de banana e de uva saem de sexta a domingo. Mande uma mensagem até a véspera, e a sua fica separada no balcão.' },
       { question: 'Tem opção sem lactose ou sem glúten?', answer: 'Temos pão integral sem leite e algumas opções sem glúten às quartas e aos sábados. Pergunte no balcão, porque a cozinha é compartilhada.' },
     ],
@@ -187,17 +188,17 @@ export const site: SiteConfig = {
     title: 'Do forno para o feed.',
     button: 'Siga no Instagram',
     images: [
-      { src: image('galeria-1.webp'), alt: 'Pães recém-assados esfriando em uma grade de metal.' },
+      { src: image('galeria-1.webp'), alt: 'Pães recém-assados esfriando nas prateleiras de um carrinho de metal.' },
       { src: image('galeria-2.webp'), alt: 'Mãos sovando massa de pão sobre a bancada enfarinhada.' },
-      { src: image('galeria-3.webp'), alt: 'Xícara de café passado ao lado de um pão de queijo.' },
-      { src: image('galeria-4.webp'), alt: 'Cesto de pães de casca dourada na vitrine.' },
-      { src: image('galeria-5.webp'), alt: 'Fatia de bolo servida em prato de louça.' },
+      { src: image('galeria-3.webp'), alt: 'Prato de pães de queijo ao lado de uma xícara de café.' },
+      { src: image('galeria-4.webp'), alt: 'Cestos de pães de casca dourada na prateleira da padaria.' },
+      { src: image('galeria-5.webp'), alt: 'Vitrine com pães doces e folhados.' },
     ],
   },
   menu: {
     title: ['O que tem', 'no balcão hoje.'],
-    heroProduct: 'misto-quente',
-    heroAlt: 'Misto quente na chapa, com queijo derretido',
+    heroProduct: 'coxinha',
+    heroAlt: 'Coxinha de frango dourada e crocante',
     categories: [
       { id: 'all', label: 'Tudo', description: 'O balcão inteiro, da primeira fornada ao café da tarde.', icon: sticker('menu-all.svg') },
       { id: 'bread', label: 'Pães', description: 'Do pão francês ao integral, feitos aqui todo dia.', icon: sticker('menu-bread.svg') },
@@ -206,20 +207,20 @@ export const site: SiteConfig = {
       { id: 'drinks', label: 'Bebidas', description: 'Café passado, cappuccino e suco espremido na hora.', icon: sticker('menu-drinks.svg') },
     ],
     products: [
-      products.paoFrances, products.paoMilho, products.paoCaseiro, products.paoIntegral,
-      products.cucaBanana, products.cucaUva, products.sonho, products.boloFuba, products.roscaCoco,
-      products.paoQueijo, products.coxinha, products.esfiha, products.misto,
+      products.paoFrances, products.paoLeite, products.paoCaseiro, products.paoIntegral,
+      products.cucaBanana, products.cucaUva, products.sonho, products.boloFuba, products.rosca,
+      products.paoQueijo, products.coxinha, products.quibe, products.misto,
       products.cafe, products.cappuccino, products.suco,
     ],
   },
   bakery: {
     title: ['Pão de bairro.', 'Gente conhecida.'],
     heroImage: image('nossa-padaria-hero.webp'),
-    heroAlt: 'Pão caseiro dourado, com casca brilhante',
+    heroAlt: 'Rosca trançada dourada, com a casca brilhando',
     story: {
       title: ['Uma padaria', 'de esquina.'],
       image: image('nossa-padaria-historia.webp'),
-      imageAlt: 'Padeira modelando pães sobre a bancada',
+      imageAlt: 'Mãos sovando a massa ao lado de uma tigela',
       paragraphs: [
         'A Três Fornadas começou com um forno, uma batedeira e uma receita de cuca que veio de família. O bairro foi chegando, pedindo mais pão, e a gente foi aumentando as fornadas.',
         'Hoje somos uma equipe pequena que acorda antes do sol. Fazemos a massa aqui, conhecemos os clientes pelo nome e sabemos quem leva cinco pães e quem só vem pelo sonho de sexta.',

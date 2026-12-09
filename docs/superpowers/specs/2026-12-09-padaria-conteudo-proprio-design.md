@@ -82,3 +82,9 @@ Selo "Clube da Fornada", sacola de pão, pão de forma, xícara de café, cuca, 
 ## A critério do builder
 
 Escolha exata das fotos, recortes, desenho das figurinhas, textos secundários (FAQ, descrições, legendas e textos alternativos) dentro da voz acima.
+
+## Ajustes durante a execução
+
+- Hero: "Três fornadas," / "todo dia." ("todo santo dia." quebrava em quatro linhas no layout).
+- Sem foto livre no Unsplash para esfiha, pão de milho e rosca de coco: entram quibe frito, pão de leite e rosca trançada, com os mesmos preços.
+- Seis produtos sem recorte limpo usam foto emoldurada (`framed: true`): pão francês, cuca de banana, cuca de uva, bolo de fubá, misto quente e suco.

@@ -118,6 +118,7 @@ onUnmounted(() => stopNudge?.())
         <div class="site-footer__group">
           <h3>{{ site.footer.visit }}</h3>
           <p>{{ site.visit.address }}</p>
+          <p v-if="site.visit.district">{{ site.visit.district }}</p>
           <p v-for="hours in site.footer.hours" :key="hours">{{ hours }}</p>
         </div>
         </nav>
@@ -130,7 +131,7 @@ onUnmounted(() => stopNudge?.())
         </form>
         </div>
       </div>
-      <div ref="wordmark" class="site-footer__wordmark" aria-hidden="true">
+      <div ref="wordmark" class="site-footer__wordmark" aria-hidden="true" :style="{ '--word-scale': Math.min(1, 5.4 / site.brand.footerWord.length) }">
         <span>{{ site.brand.footerWord }}</span>
         <img class="site-footer__deco site-footer__deco--bread" data-x="0.31" data-y="0.25" :src="site.decorations.footer.bread" alt="" draggable="false" />
         <img class="site-footer__deco site-footer__deco--cookie" data-x="0.87" data-y="0.29" :src="site.decorations.footer.cookie" alt="" draggable="false" />
